@@ -8,10 +8,10 @@ draw 800, 800 do
   # 1) Background
   clear(fill: rgb(242, 233, 226))
 
-  text_string = "诗"
+  text_string = "⺀"
 
   # 2) Load font as usual
-  face_alegreya = Blendend.Text.Face.load!("/home/nevroz/.fonts/fandol/FandolKai-Regular.otf")
+  face_alegreya = Blendend.Text.Face.load!("/home/nevroz/.fonts/LXGW_WenKai_TC/LXGWWenKaiTC-Regular.ttf")
   font_big = Blendend.Text.Font.create!(face_alegreya, 180.0)
   font_small = Blendend.Text.Font.create!(face_alegreya, 26.0)
 
