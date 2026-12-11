@@ -1,12 +1,11 @@
 # Drawing catmull-Rom spline. Curves.curve_vertices!/3 mirrors curveVertex of p5.js
 
 alias Blendend.Path
-alias BlendendPlaygroundPhx.Palette
 alias BlendendPlaygroundPhx.Curves
-
+alias BlendendPalette, as: Palette
 draw 400, 400 do
   [bg | palette] =
-    Palette.palette_by_name("artists.VanGogh")
+    palette = Palette.fetch!("artists","VanGogh")
     |> Map.get(:colors, [])
     |> Palette.from_hex_list_rgb()
     |> Enum.map(fn {r, g, b} -> rgb(r, g, b) end)

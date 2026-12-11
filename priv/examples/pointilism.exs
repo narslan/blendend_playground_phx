@@ -1,6 +1,6 @@
 # This is a minimal template with palette support
 use BlendendPlaygroundPhx.Calculation.Macros
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 alias Blendend.Path
 width = 800
 height = 800
@@ -13,8 +13,7 @@ cos30 = :math.cos(pi / 6.0)
 sin30 = :math.sin(pi / 6.0)
 
 palette =
-  Palette.fetch_random_source()
-  |> Palette.fetch_random_palette()
+  Palette.random!()
   |> Map.get(:colors, [])
   |> Palette.from_hex_list_rgb()
   |> Enum.map(&rgb/1)

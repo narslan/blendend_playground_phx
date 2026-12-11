@@ -1,19 +1,23 @@
 # This is a table layout demo built on `BlendendPlaygroundPhx.Tiler`.
 alias BlendendPlaygroundPhx.Tiler
+alias BlendendPalette, as: Palette
 
 width = 1920
 height = 820
 
 draw width, height do
-  scheme = palette("artists.Benedictus")
+  scheme = Palette.fetch!("artists","Benedictus")
 
-  bg = scheme |> palette_at(3)
-  ink = scheme |> palette_at(4)
-  title_color = scheme |> palette_at(4)
-  subtitle_color = scheme |> palette_at(4)
-  grid = alpha(ink, 10)
-  header_bg = scheme |> palette_at(0) |> alpha(140)
-  stripe_bg = scheme |> palette_at(2) |> alpha(18)
+  bg = scheme.colors |> Enum.at(3)
+  ink = scheme.colors  |> Enum.at(4)
+  title_color = scheme.colors  |> Enum.at(4)
+  subtitle_color = scheme.colors  |> Enum.at(4)
+  # grid = alpha(ink, 10)
+  # header_bg = scheme |> Enum.at(0)
+  # stripe_bg = scheme |> Enum.at(2)
+  grid = ink
+  header_bg = scheme.colors  |> Enum.at(0)
+  stripe_bg = scheme.colors  |> Enum.at(2)
 
   clear(fill: bg)
 
@@ -93,7 +97,7 @@ draw width, height do
       inner = Tiler.inset(rect, {pad_x, pad_y})
 
       text_font = if row == 0, do: header_font, else: cell_font
-      fill = if row == 0, do: ink, else: alpha(ink, 220)
+      fill = ink
       text(text_font, inner.x, inner.y + inner.h * 0.72, to_string(value), fill: fill)
     end
   end

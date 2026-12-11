@@ -1,7 +1,7 @@
 # path flattening demo
 alias Blendend.Path
 alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 use BlendendPlaygroundPhx.Calculation.Macros
 
 width = 800
@@ -9,8 +9,7 @@ height = 800
 
 draw width, height do
   palette =
-    "random"
-    |> Palette.palette_by_name()
+    Palette.random!()
     |> Map.get(:colors, [])
     |> Palette.from_hex_list_rgb()
     |> Enum.map(fn {r, g, b} -> rgb(r, g, b) end)

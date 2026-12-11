@@ -1,12 +1,12 @@
 # circle of fifths
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 use Blendend.Draw
 width = 1500
 height = 1500
 
 draw width, height do
   [c1, c2, _c3, c4, _c5 | _] =
-    Palette.palette_by_name("tundra.tundra2")
+    Palette.fetch!("tundra","tundra2")
     |> Map.get(:colors, [])
     |> Palette.from_hex_list_rgb()
     |> Enum.map(fn {r, g, b} -> rgb(r, g, b) end)

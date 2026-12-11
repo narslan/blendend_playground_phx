@@ -3,7 +3,7 @@
 
 alias Blendend.Path
 alias BlendendPlaygroundPhx.Curves
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 
 w = 900
 h = 520
@@ -19,7 +19,7 @@ points = [
   {820, 260}
 ]
 
-palette = Palette.palette_by_name("exposito.exposito")
+palette = Palette.fetch!("exposito","exposito")
 
 hexes =
   List.wrap(Map.get(palette, :background, [])) ++ Map.get(palette, :colors, [])

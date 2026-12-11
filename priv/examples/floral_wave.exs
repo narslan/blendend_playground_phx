@@ -1,11 +1,10 @@
 # Port of https://openprocessing.org/sketch/1630344 to blendend.
 # Staggered rows of clipped circles filled with layered petals.
 defmodule BlendendPlaygroundPhx.Demos.FloralWave do
-  alias BlendendPlaygroundPhx.Palette
+  alias BlendendPalette, as: Palette
 
   def pick_palette do
-    Palette.fetch_random_source()
-    |> Palette.fetch_random_palette()
+    Palette.random!()
     |> Map.get(:colors, [])
     |> Palette.from_hex_list_rgb()
     |> Enum.map(&rgb/1)

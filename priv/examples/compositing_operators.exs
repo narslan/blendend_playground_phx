@@ -53,7 +53,7 @@ grid_w = pad_x * 2 + grid_inner_w
 w = grid_w
 h = header_h + pad_bottom + grid_inner_h
 
-ink = rgb(10, 10, 35)
+ink = rgb(10, 10, 35, 180)
 stroke_color = rgb(0, 0, 10)
 src = rgb(104, 199, 232)
 dest = rgb(255, 220, 1)
@@ -70,7 +70,7 @@ draw w, h do
 
   text(title_font, pad_x + 480, 44, "Compositing operators", fill: ink)
 
-  line(pad_x, 78, grid_w - pad_x, 78, stroke: alpha(ink, 180), stroke_width: 1.0)
+  line(pad_x, 78, grid_w - pad_x, 78, stroke: ink, stroke_width: 1.0)
 
   for {op, idx} <- Enum.with_index(operators) do
     col = rem(idx, cols)

@@ -1,7 +1,7 @@
 # https://openprocessing.org/sketch/2497472
 use Blendend.Draw
 use BlendendPlaygroundPhx.Calculation.Macros
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 
 defmodule BlendendPlaygroundPhx.Demos.NightHouse do
   # drawHouse(x, y + hStep + ny, xStep, h, palette);
@@ -190,9 +190,9 @@ draw width, height do
   noise_scale = 0.01
 
   palette =
-    Palette.fetch_random_palette("artists")
+    Palette.random!("artists")
     |> Map.get(:colors, [])
-    |> Palette.from_hex_list_hsv()
+    |> Palette.from_hex_list_rgb()
 
   NightHouse.walk_rows(height / 4, height, fn y ->
     x_step_base = map(y, height / 4, height, w / 2, w * 3)
