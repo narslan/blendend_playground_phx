@@ -13,15 +13,15 @@ defmodule BlendendPlaygroundPhx.Swatches do
   or a list of color maps like `%{"hex" => "#rrggbb", "label" => "name"}`.
   """
 
-  def render(%BlendendPlaygroundPhx.Palette.Scheme{} = scheme), do: do_render(scheme)
+  def render(%BlendendPalette{} = palette), do: do_render(palette)
 
-  defp do_render(%BlendendPlaygroundPhx.Palette.Scheme{} = scheme) do
-    {width, height} = dims(scheme.colors)
+  defp do_render(%BlendendPalette{} = palette) do
+    {width, height} = dims(palette.colors)
 
     draw width, height do
       background_color =
-        if scheme.background do
-          {r, g, b} = hex_to_rgb(scheme.background)
+        if palette.background do
+          {r, g, b} = hex_to_rgb(palette.background)
           rgb(r, g, b)
         else
           rgb(245, 245, 245)
@@ -30,26 +30,18 @@ defmodule BlendendPlaygroundPhx.Swatches do
       clear(fill: background_color)
 
       stroke_color =
-        if scheme.stroke do
-          {r, g, b} = hex_to_rgb(scheme.stroke)
+        if palette.stroke do
+          {r, g, b} = hex_to_rgb(palette.stroke)
           rgb(r, g, b)
         else
           rgb(0, 0, 0)
         end
 
-      # {:ok, serif_face} = Blendend.Text.Face.load(priv_font_path("Alegreya-Regular.otf"))
-      # {:ok, serif_regular} = Blendend.Text.Font.create(serif_face, 12.0)
-
-      {:ok, monospace_face} =
-        Blendend.Text.Face.load(priv_font_path("MapleMono-Regular.otf"))
-
-      {:ok, monospace_regular} = Blendend.Text.Font.create(monospace_face, 12.0)
-
-      {:ok, sans_face} = Blendend.Text.Face.load(priv_font_path("AlegreyaSans-Regular.otf"))
-      {:ok, sans_regular} = Blendend.Text.Font.create(sans_face, 20.0)
+      monospace_regular = load_font(priv_font_path("MapleMono-Regular.otf"), 12.0)
+      sans_regular = load_font(priv_font_path("AlegreyaSans-Regular.otf"), 20.0)
 
       # IO.inspect(sans_regular)
-      label = scheme.name |> String.replace("_", " ") |> String.capitalize()
+      label = palette.name |> String.replace("_", " ") |> String.capitalize()
 
       {rr, rb, bb, _} = Blendend.Style.Color.components!(background_color)
       {rs, gs, bs, _} = Blendend.Style.Color.components!(stroke_color)
@@ -72,13 +64,13 @@ defmodule BlendendPlaygroundPhx.Swatches do
 
       text(sans_regular, width * 0.05, height * 0.05, label, fill: stroke_color)
 
-      Enum.with_index(scheme.colors, fn color, idx ->
+      Enum.with_index(palette.colors, fn color, idx ->
         row = div(idx, @cols_per_row)
         col = rem(idx, @cols_per_row)
         x = @pad + col * @box
         y = 2 * @pad + 2 * row * @box
         {r, g, b} = hex_to_rgb(color)
-        {h, s, v} = BlendendPlaygroundPhx.Palette.hex_to_hsv(color)
+        {h, s, v} = hex_to_hsv(color)
         h_disp = round(h)
         s_disp = :erlang.float_to_binary(s, decimals: 2)
         v_disp = :erlang.float_to_binary(v, decimals: 2)
@@ -129,11 +121,38 @@ defmodule BlendendPlaygroundPhx.Swatches do
     end
   end
 
-  defp dims(scheme) do
-    count = length(scheme)
+  defp dims(palette) do
+    count = length(palette)
     rows = div(count + @cols_per_row - 1, @cols_per_row)
     width = @cols_per_row * @box + @pad * 2
     height = rows * @box + @pad * 12
     {width, height}
   end
+
+  def hex_to_hsv("#" <> <<r::binary-size(2), g::binary-size(2), b::binary-size(2)>>) do
+    r = String.to_integer(r, 16) / 255.0
+    g = String.to_integer(g, 16) / 255.0
+    b = String.to_integer(b, 16) / 255.0
+
+    maxc = max(r, max(g, b))
+    minc = min(r, min(g, b))
+    delta = maxc - minc
+
+    h =
+      cond do
+        delta == 0.0 -> 0.0
+        maxc == r -> 60.0 * :math.fmod((g - b) / delta, 6.0)
+        maxc == g -> 60.0 * ((b - r) / delta + 2.0)
+        true -> 60.0 * ((r - g) / delta + 4.0)
+      end
+      |> normalize_hue()
+
+    s = if maxc == 0.0, do: 0.0, else: delta / maxc
+    v = maxc
+
+    {h, s, v}
+  end
+
+  defp normalize_hue(h) when h < 0.0, do: h + 360.0
+  defp normalize_hue(h), do: h
 end

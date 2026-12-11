@@ -1,106 +1,88 @@
 defmodule BlendendPlaygroundPhxWeb.SwatchesLive do
   use BlendendPlaygroundPhxWeb, :live_view
 
-  alias BlendendPlaygroundPhx.{Palette, Swatches}
-
   @impl true
   def mount(_params, _session, socket) do
-    sources = Palette.palette_sources()
-    palettes = Palette.palettes_by_source()
-    {source, scheme} = default_selection(sources, palettes)
+    palette_index = BlendendPalette.index()
+    sources = Map.keys(palette_index) |> Enum.sort()
+    default_source = List.first(sources)
+    default_names = Map.get(palette_index, default_source, [])
+    default_name = List.first(default_names)
+
+    active_palette =
+      case BlendendPalette.fetch(default_source, default_name) do
+        {:ok, palette} -> palette
+        _ -> nil
+      end
 
     socket =
       socket
-      |> assign(:sources, sources)
-      |> assign(:palettes, palettes)
-      |> assign(:source_options, source_options(sources))
-      |> assign(:scheme_options, scheme_options(palettes, source))
-      |> assign(:form, to_form(%{"source" => source, "scheme" => scheme}, as: :swatches))
+      |> assign(:form, build_form(default_source, default_name))
       |> assign(:image_base64, nil)
       |> assign(:error, nil)
+      |> assign(
+        palette_index: palette_index,
+        sources: sources,
+        selected_source: default_source,
+        available_names: default_names,
+        active_palette: active_palette
+      )
 
-    if (connected?(socket) and source) && scheme do
-      send(self(), {:render_swatches, source, scheme})
+    if connected?(socket) and active_palette do
+      send(self(), {:render_swatches, active_palette})
     end
 
     {:ok, socket}
   end
 
   @impl true
-  def handle_event("change", %{"swatches" => params}, socket) do
-    source = normalize_value(params["source"])
-    scheme = normalize_value(params["scheme"])
+  def handle_event("change", %{"swatches" => %{"source" => source, "name" => name}}, socket) do
+    {selected_source, available_names, selected_name} =
+      if source != socket.assigns.selected_source do
+        names = Map.get(socket.assigns.palette_index, source, [])
+        {source, names, List.first(names)}
+      else
+        {source, socket.assigns.available_names, name}
+      end
 
-    {source, scheme} =
-      normalize_selection(source, scheme, socket.assigns.sources, socket.assigns.palettes)
+    {active_palette, image_base64, error} =
+      case BlendendPalette.fetch(selected_source, selected_name) do
+        {:ok, palette} ->
+          {img, err} = render_swatches(palette)
+          {palette, img, err}
 
-    {image_base64, error} = render_swatches(source, scheme)
+        {:error, _} ->
+          {nil, nil, "palette not found"}
+      end
 
     {:noreply,
      socket
-     |> assign(:scheme_options, scheme_options(socket.assigns.palettes, source))
-     |> assign(:form, to_form(%{"source" => source, "scheme" => scheme}, as: :swatches))
+     |> assign(:form, build_form(selected_source, selected_name))
      |> assign(:image_base64, image_base64)
-     |> assign(:error, error)}
+     |> assign(:error, error)
+     |> assign(
+       selected_source: selected_source,
+       available_names: available_names,
+       active_palette: active_palette
+     )}
   end
 
   @impl true
-  def handle_info({:render_swatches, source, scheme}, socket) do
-    {image_base64, error} = render_swatches(source, scheme)
+  def handle_info({:render_swatches, palette}, socket) do
+    {image_base64, error} = render_swatches(palette)
     {:noreply, assign(socket, image_base64: image_base64, error: error)}
   end
 
-  defp render_swatches(nil, _scheme), do: {nil, nil}
-  defp render_swatches(_source, nil), do: {nil, nil}
+  defp build_form(source, name) do
+    to_form(%{"source" => source, "name" => name}, as: :swatches)
+  end
 
-  defp render_swatches(source, scheme) do
-    palette =
-      try do
-        Palette.palette_by_name(scheme, source)
-      rescue
-        ArgumentError -> nil
-      end
+  defp render_swatches(nil), do: {nil, nil}
 
-    if palette do
-      case Swatches.render(palette) do
-        {:ok, base64} -> {base64, nil}
-        {:error, reason} -> {nil, inspect(reason)}
-      end
-    else
-      {nil, "palette not found"}
+  defp render_swatches(%BlendendPalette{} = palette) do
+    case BlendendPlaygroundPhx.Swatches.render(palette) do
+      {:ok, base64} -> {base64, nil}
+      {:error, reason} -> {nil, inspect(reason)}
     end
   end
-
-  defp default_selection([], _palettes), do: {nil, nil}
-
-  defp default_selection([source | _], palettes) do
-    schemes = Map.get(palettes, source, [])
-    {source, List.first(schemes)}
-  end
-
-  defp normalize_selection(nil, _scheme, sources, palettes) do
-    default_selection(sources, palettes)
-  end
-
-  defp normalize_selection(source, scheme, _sources, palettes) do
-    schemes = Map.get(palettes, source, [])
-
-    if scheme in schemes do
-      {source, scheme}
-    else
-      {source, List.first(schemes)}
-    end
-  end
-
-  defp source_options(sources), do: Enum.map(sources, &{&1, &1})
-
-  defp scheme_options(palettes, source) do
-    palettes
-    |> Map.get(source, [])
-    |> Enum.map(&{&1, &1})
-  end
-
-  defp normalize_value(nil), do: nil
-  defp normalize_value(""), do: nil
-  defp normalize_value(value), do: value
 end

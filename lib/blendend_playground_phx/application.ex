@@ -7,8 +7,6 @@ defmodule BlendendPlaygroundPhx.Application do
 
   @impl true
   def start(_type, _args) do
-    :ok = BlendendPlaygroundPhx.Palette.init_cache()
-
     children = [
       BlendendPlaygroundPhx.Fonts,
       {Phoenix.PubSub, name: BlendendPlaygroundPhx.PubSub},

@@ -33,7 +33,7 @@ draw width, height do
 # MultilineLayout.schreib(canvas, font_bold, fm, text)
 
 line_color = rgb(31, 211, 5)
-text_color = rgb(131, 211, 85)
+text_color = rgb(1, 1, 85)
 
     Enum.reduce(lines, {0, start_y}, fn line, {counter, y} ->
       gb =
