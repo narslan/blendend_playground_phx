@@ -7,7 +7,6 @@ defmodule BlendendPlaygroundPhx.Renderer do
     header = """
     use Blendend.Draw
     import BlendendPlaygroundPhx.FontDSL
-    import BlendendPlaygroundPhx.PaletteDSL
     #{code}
     """
 
