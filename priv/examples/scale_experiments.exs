@@ -1,4 +1,4 @@
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 alias BlendendPlaygroundPhx.Gradients
 
 draw 800, 800 do

@@ -1,4 +1,4 @@
-# Bezier exercise: see what `smooth_cubic_to` does by overlaying it with an
+# Bezier exercise: what `smooth_cubic_to` does by overlaying it with an
 # explicit cubic whose first control point is the reflection of the previous
 # segment's second control point.
 

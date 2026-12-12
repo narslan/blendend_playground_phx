@@ -1,6 +1,6 @@
 # Port of https://openprocessing.org/sketch/855987 to blendend.
 # Exercises blend modes (burn), gradients, and soft blur.
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 
 defmodule BlendendPlaygroundPhx.Demos.BurnGrid do
   def noise_overlay(w, h) do
@@ -35,10 +35,9 @@ h = 800
 alias BlendendPlaygroundPhx.Demos.BurnGrid, as: Demo
 
 palette =
-  Palette.palette_by_name("artists.burn_grid_demo")
+  Palette.fetch!("artists", "burn_grid_demo")
   |> Map.get(:colors, [])
-  |> Palette.from_hex_list_hsv()
-  |> Enum.map(fn {h, s, v} -> hsv(h, s, v) end)
+  |> Palette.from_hex_list_rgb()
 
 noise = Demo.noise_overlay(w, h)
 
@@ -65,9 +64,9 @@ draw w, h do
 
           grad =
             radial_gradient -d / 2, -d / 2, 0, -d / 2, -d / 2, d * 2 do
-              add_stop(0.0, c1)
-              add_stop(0.5, c2)
-              add_stop(1.0, c3)
+              add_stop(0.0, rgb(c1))
+              add_stop(0.5, rgb(c2))
+              add_stop(1.0, rgb(c3))
             end
 
           rand_shape = :rand.uniform(100)
@@ -89,7 +88,7 @@ draw w, h do
 
           polygon(shape, fill: grad, comp_op: :color_burn)
 
-          shadow_path(path, 1.0, 1.0, w / 40.0, fill: random_color, resolution: 0.1)
+          shadow_path(path, 1.0, 1.0, w / 40.0, fill: rgb(random_color), resolution: 0.1)
         end
       end
     end

@@ -1,26 +1,35 @@
 # This is a table layout demo built on `BlendendPlaygroundPhx.Tiler`.
 alias BlendendPlaygroundPhx.Tiler
+alias BlendendPalette, as: Palette
 
 width = 1920
 height = 820
 
 draw width, height do
-  scheme = palette("artists.Benedictus")
 
-  bg = scheme |> palette_at(3)
-  ink = scheme |> palette_at(4)
-  title_color = scheme |> palette_at(4)
-  subtitle_color = scheme |> palette_at(4)
-  grid = alpha(ink, 10)
-  header_bg = scheme |> palette_at(0) |> alpha(140)
-  stripe_bg = scheme |> palette_at(2) |> alpha(18)
+palette =
+  Palette.fetch!("artists", "VanGogh")
+  |> Map.get(:colors, [])
+  |> Palette.from_hex_list_rgb()
+  
 
+  bg = palette |> Enum.at(1) |>rgb 
+  ink = palette |> Enum.at(0) |>rgb 
+  title_color = palette |> Enum.at(2) |>rgb 
+  subtitle_color = palette |> Enum.at(0) |>rgb 
+  # grid = alpha(ink, 10)
+  # header_bg = scheme |> Enum.at(0)
+  # stripe_bg = scheme |> Enum.at(2)
+  grid = ink
+  header_bg = palette |> Enum.at(2) |>rgb 
+  stripe_bg = palette |> Enum.at(4) |>rgb 
+ 
   clear(fill: bg)
 
-  title_font = font("AlegreyaSans", 60.0, "Black")
-  subtitle_font = font("AlegreyaSans", 24.0, "BoldItalic")
-  header_font = font("AlegreyaSans", 24.0, "Bold")
-  cell_font = font("MapleMono", 30.0, "Thin")
+  title_font = font("Alegreya Sans", 60.0, "Black")
+  subtitle_font = font("Alegreya Sans", 24.0, "Bold Italic")
+  header_font = font("Alegreya Sans", 24.0, "Bold")
+  cell_font = font("Maple Mono", 30.0, "Thin")
 
   text(title_font, width / 2 - 50, 52, "Tables", fill: title_color)
   text(subtitle_font, 40, 78, "Tiler = Band scales for rows + columns", fill: subtitle_color)
@@ -93,7 +102,7 @@ draw width, height do
       inner = Tiler.inset(rect, {pad_x, pad_y})
 
       text_font = if row == 0, do: header_font, else: cell_font
-      fill = if row == 0, do: ink, else: alpha(ink, 220)
+      fill = ink
       text(text_font, inner.x, inner.y + inner.h * 0.72, to_string(value), fill: fill)
     end
   end

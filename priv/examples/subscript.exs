@@ -1,4 +1,4 @@
-alias Blendend.Text.{Face, Font}
+alias Blendend.Text.{Font}
 alias BlendendPlaygroundPhx.Text.InlineLayout
 
 width = 1280
@@ -23,10 +23,10 @@ samples = [
 draw width, height do
   clear(fill: rgb(12, 17, 29))
 
-  face = Face.load!("priv/fonts/Alegreya-Regular.otf")
-  display_font = Font.create!(face, 74.0)
-  title_font = Font.create!(face, 38.0)
-  label_font = font("Maplemono", 20.0)
+  face = face("Alegreya")
+  display_font = font("Alegreya", 74.0, "Regular")
+  title_font = font("Alegreya", 74.0, "Regular")
+  label_font = font("Maple Mono", 20.0)
 
   canvas = Blendend.Draw.get_canvas()
   paper = rgb(236, 242, 248)

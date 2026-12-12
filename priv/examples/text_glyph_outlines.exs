@@ -26,7 +26,7 @@ draw 500, 140 do
       {:ok, {"close", _x, _y}} ->
         :ok
 
-      {:ok, {cmd, x, y}} ->
+      {:ok, {_cmd, x, y}} ->
         dx = :rand.uniform() * (amount * 2.0) - amount
         dy = :rand.uniform() * (amount * 2.0) - amount
         Blendend.Path.set_vertex_at(path, i, :preserve, x + dx, y + dy)

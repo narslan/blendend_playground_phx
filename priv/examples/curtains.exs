@@ -1,7 +1,7 @@
 # Port of the demo https://openprocessing.org/sketch/1736173
 # by the author takawo https://openprocessing.org/user/6533
 use BlendendPlaygroundPhx.Calculation.Macros
-alias BlendendPlaygroundPhx.Palette
+alias BlendendPalette, as: Palette
 
 defmodule BlendendPlaygroundPhx.Demos.Curtains do
   @deg_to_rad :math.pi() / 180.0
@@ -103,10 +103,9 @@ draw width, height do
   clear(fill: bg)
 
   palette =
-    Palette.fetch_random_palette("flourish")
+    Palette.random!("flourish")
     |> Map.get(:colors, [])
-    |> Palette.from_hex_list_hsv()
-    |> Enum.map(fn {h, s, v} -> hsv({h, s, v, 127}) end)
+    |> Palette.from_hex_list_rgb()
     |> Enum.shuffle()
 
   offset = div(width, 10)

@@ -93,6 +93,8 @@ defmodule BlendendPlaygroundPhx.Swatches do
     end
   end
 
+
+
   def hex_to_rgb(<<"#", h::binary-size(6)>>) do
     <<r::binary-size(2), g::binary-size(2), b::binary-size(2)>> = h
     {String.to_integer(r, 16), String.to_integer(g, 16), String.to_integer(b, 16)}
