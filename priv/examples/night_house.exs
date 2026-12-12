@@ -22,7 +22,7 @@ defmodule BlendendPlaygroundPhx.Demos.NightHouse do
       # draw chimneys
       if :rand.uniform() > 0.5 do
         {ch, cs, cv} = List.last(palette)
-        c = hsv(ch, cs, max(cv - 0.2, 0))
+        c = hsv(ch, cs, max(cv - 0.2, 0), Enum.random(0..255))
         y0_temp = -rand_between(w / 3, w / 8)
         x1_temp = -rand_between(w / 15, w / 10)
         rect(w / 2, y0_temp, x1_temp, h, fill: c)
@@ -89,8 +89,8 @@ defmodule BlendendPlaygroundPhx.Demos.NightHouse do
 
       grad4 =
         linear_gradient 0, 0, 0, h do
-          add_stop(0.0, hsv(h3, s3, v3))
-          add_stop(1 / 15, hsv(h4, s4, v4))
+          add_stop(0.0, hsv(h3, s3, v3, Enum.random(0..255)))
+          add_stop(1 / 15, hsv(h4, s4, v4, Enum.random(0..255)))
         end
 
       p4 =
@@ -110,7 +110,7 @@ defmodule BlendendPlaygroundPhx.Demos.NightHouse do
       translate(x_translate_amount, w2)
       h2 = w / 2 * rand_between(0.5, 1)
       translate(w / 4, h2)
-      rect_center(0, 0, w / 4, h2, fill: hsv(h5, s5, v5), comp_op: :color_burn)
+      rect_center(0, 0, w / 4, h2, fill: hsv(h5, s5, v5, Enum.random(0..255)), comp_op: :color_burn)
     end
   end
 

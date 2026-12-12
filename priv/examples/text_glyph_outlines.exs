@@ -36,6 +36,6 @@ draw 500, 140 do
     end
   end
 
-  translate(15, 100)
+  translate(5, 100)
   fill_path(path, fill: rgb(255, 255, 255))
 end
