@@ -8,7 +8,6 @@ defmodule BlendendPlaygroundPhx.Application do
   @impl true
   def start(_type, _args) do
     children = [
-      BlendendPlaygroundPhx.Fonts,
       {Phoenix.PubSub, name: BlendendPlaygroundPhx.PubSub},
       BlendendPlaygroundPhxWeb.Endpoint
     ]

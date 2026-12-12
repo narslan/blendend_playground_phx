@@ -1,7 +1,7 @@
 defmodule BlendendPlaygroundPhxWeb.FontManagerLive do
   use BlendendPlaygroundPhxWeb, :live_view
 
-  alias BlendendPlaygroundPhx.{FontPreview, Fonts}
+  # import BlendendFont
 
   @default_sample "Hamburgefonts . 0123"
   @default_bg "#0E0E10"
@@ -9,7 +9,7 @@ defmodule BlendendPlaygroundPhxWeb.FontManagerLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    fonts = Fonts.all()
+    fonts = BlendendFont.families()
     {selected_font_id, selected_style} = default_selection(fonts)
 
     socket =
@@ -135,8 +135,8 @@ defmodule BlendendPlaygroundPhxWeb.FontManagerLive do
 
   @impl true
   def handle_event("refresh-fonts", _params, socket) do
-    :ok = Fonts.refresh()
-    fonts = Fonts.all()
+    :ok = BlendendFont.refresh()
+    fonts = BlendendFont.families()
 
     {selected_font_id, selected_style} =
       ensure_selection(fonts, socket.assigns.selected_font_id, socket.assigns.selected_style)
@@ -210,8 +210,8 @@ defmodule BlendendPlaygroundPhxWeb.FontManagerLive do
     Task.start(fn ->
       result =
         with true <- is_binary(id) and id != "",
-             {:ok, variation} <- Fonts.lookup(id, style) do
-          FontPreview.render(variation, %{
+             {:ok, variation} <- BlendendFont.fetch(id, style) do
+          BlendendPlaygroundPhx.FontPreview.render(variation, %{
             "text" => socket.assigns.sample_text,
             "size" => socket.assigns.font_size,
             "bg" => socket.assigns.bg_hex,

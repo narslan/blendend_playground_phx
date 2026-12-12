@@ -64,7 +64,8 @@ defmodule BlendendPlaygroundPhx.MixProject do
       {:blendend, "~> 0.3.7"},
       {:scale, github: "narslan/scale"},
       {:element, github: "narslan/element"},
-      {:blendend_palette, path: "../blendend_palette"}
+      {:blendend_palette, github: "narslan/blendend_palette"},
+      {:blendend_font, github: "narslan/blendend_font"}
     ]
   end
 

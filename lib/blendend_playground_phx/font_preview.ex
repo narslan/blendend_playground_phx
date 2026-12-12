@@ -7,7 +7,10 @@ defmodule BlendendPlaygroundPhx.FontPreview do
   @width 800
   @height 260
 
-  def render(%{absolute_path: path, family: family, style: style} = variation, opts \\ %{}) do
+  def render(
+        %BlendendFont.Face{path: path, family: family, style: style} = variation,
+        opts \\ %{}
+      ) do
     text = preview_text(variation, opts)
     size = preview_size(opts)
     {bg, fg, label_color} = preview_colors(opts)
