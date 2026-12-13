@@ -10,6 +10,10 @@ import Config
 config :blendend_playground_phx,
   generators: [timestamp_type: :utc_datetime]
 
+config :blendend_font,
+  font_paths: ["priv/fonts"],
+  include_system_fonts: true
+
 # Configure the endpoint
 config :blendend_playground_phx, BlendendPlaygroundPhxWeb.Endpoint,
   url: [host: "localhost"],

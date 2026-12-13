@@ -3,6 +3,7 @@ defmodule BlendendPlaygroundPhx.Swatches do
   Render color swatches + labels using Blendend.
   """
   use Blendend.Draw
+  import BlendendFont
 
   @cols_per_row 6
   @box 160
@@ -37,8 +38,8 @@ defmodule BlendendPlaygroundPhx.Swatches do
           rgb(0, 0, 0)
         end
 
-      monospace_regular = load_font(priv_font_path("MapleMono-Regular.otf"), 12.0)
-      sans_regular = load_font(priv_font_path("AlegreyaSans-Regular.otf"), 20.0)
+      monospace_regular = font("Maple Mono", 12.0)
+      sans_regular = font("Alegreya Sans", 20.0)
 
       # IO.inspect(sans_regular)
       label = palette.name |> String.replace("_", " ") |> String.capitalize()
@@ -93,34 +94,9 @@ defmodule BlendendPlaygroundPhx.Swatches do
     end
   end
 
-
-
   def hex_to_rgb(<<"#", h::binary-size(6)>>) do
     <<r::binary-size(2), g::binary-size(2), b::binary-size(2)>> = h
     {String.to_integer(r, 16), String.to_integer(g, 16), String.to_integer(b, 16)}
-  end
-
-  defp priv_font_path(file) do
-    otp_path =
-      case :code.priv_dir(:blendend_playground_phx) do
-        {:error, _} -> nil
-        path -> Path.join(path, "fonts/#{file}")
-      end
-
-    blendend_path =
-      case :code.priv_dir(:blendend) do
-        {:error, _} -> nil
-        path -> Path.join(path, "fonts/#{file}")
-      end
-
-    project_path = Path.expand("priv/fonts/#{file}", File.cwd!())
-
-    cond do
-      otp_path && File.exists?(otp_path) -> otp_path
-      blendend_path && File.exists?(blendend_path) -> blendend_path
-      File.exists?(project_path) -> project_path
-      true -> raise "font file not found: #{file}"
-    end
   end
 
   defp dims(palette) do
