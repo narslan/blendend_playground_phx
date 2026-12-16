@@ -41,14 +41,12 @@ defmodule MultilineLayout do
     fill_style = hsv(0, 0.75, 0.95)
 
     Enum.reduce(lines, start_y, fn line, y ->
-      gb =
-        GlyphBuffer.new!()
-        |> GlyphBuffer.set_utf8_text!(line)
-        |> Font.shape!(font)
+      gb = GlyphBuffer.new!(line)
+      :ok = Font.shape!(font, gb)
 
       gr = Blendend.Text.GlyphRun.new!(gb)
 
-      tm = Font.get_text_metrics!(font, gb)
+      tm = Font.text_metrics!(font, gb)
       DebugLayout.log_text_metrics(tm, font)
       x = (w - (tm["bbox_x1"] - tm["bbox_x0"])) / 2.0
 
@@ -65,14 +63,10 @@ defmodule TextBoundLayout do
   use Blendend.Draw
 
   alias Blendend.Text.{Font, GlyphBuffer, GlyphRun}
+  alias Blendend.Text
 
   def inspect(font, font_small, text, base_x, base_y, color) do
-    run =
-      GlyphBuffer.new!()
-      |> GlyphBuffer.set_utf8_text!(text)
-      |> Font.shape!(font)
-      |> GlyphRun.new!()
-
+    run = Text.shape!(font, text)
     glyphs = GlyphRun.inspect_run!(run)
 
     ids =

@@ -1,13 +1,14 @@
 # Text.Multiline Example on https://fiddle.blend2d.com/.
 # Shapes and centers multiple lines manually using Font metrics and GlyphRun.fill!/5.
 
-alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
+alias Blendend.Text.{Face, Font, GlyphRun}
+alias Blendend.Text
 # A4 Size
 width = 2480
 height = 3508
 
 draw width, height do
-  font_bold = font("AlegreyaSans", 62.0, "Bold")
+  font_bold = font("AlegreyaSans", 62.0, "Regular")
   font = font("Alegreya", 62.0)
   fm = Font.metrics!(font)
   canvas = Blendend.Draw.get_canvas()
@@ -30,14 +31,9 @@ draw width, height do
   fill_style = Blendend.Style.Color.rgb!(140, 25, 25)
 
   Enum.reduce(lines, start_y, fn line, y ->
-    gb =
-      GlyphBuffer.new!()
-      |> GlyphBuffer.set_utf8_text!(line)
-      |> Font.shape!(font)
+    gr = Text.shape!(font, line)
 
-    gr = Blendend.Text.GlyphRun.new!(gb)
-
-    tm = Font.get_text_metrics!(font, gb)
+    tm = Text.metrics!(font, line)
 
     x = (w - (tm["bbox_x1"] - tm["bbox_x0"])) / 2.0
 

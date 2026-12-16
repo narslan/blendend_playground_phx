@@ -3,18 +3,12 @@
 # Splits the shaped run into subranges and paints each slice with its own color.
 alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
 alias Blendend.{Canvas, Style, Matrix2D, Draw, Path}
-
+alias Blendend.Text
 draw 800, 400 do
   clear(fill: rgb(0, 0, 0))
   font = font("Alegreya", 100.0)
   c = Draw.get_canvas()
-
-  gr =
-    GlyphBuffer.new!()
-    |> GlyphBuffer.set_utf8_text!("Some sample text")
-    |> Font.shape!(font)
-    |> GlyphRun.new!()
-
+  gr = Text.shape!(font, "Some sample text")
   styles = [
     {5, rgb(255, 255, 255)},
     {5, rgb(255, 255, 0)},

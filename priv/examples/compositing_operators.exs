@@ -65,8 +65,8 @@ tiler =
   )
 
 draw w, h do
-  title_font = font("AlegreyaSans", 40.0, "Bold")
-  label_font = font("MapleMono", 16.0, "Bold")
+  title_font = font("AlegreyaSans", 40.0, "Regular")
+  label_font = font("MapleMono", 16.0, "Regular")
 
   text(title_font, pad_x + 480, 44, "Compositing operators", fill: ink)
 

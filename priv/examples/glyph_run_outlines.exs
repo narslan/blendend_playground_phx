@@ -3,7 +3,7 @@
 
 alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
 alias Blendend.{Canvas, Style, Matrix2D, Draw, Path}
-
+alias Blendend.Text
 draw 800, 800 do
   # 1) Background
   clear(fill: rgb(242, 233, 226))
@@ -20,13 +20,8 @@ draw 800, 800 do
   baseline_y = 600.0
 
   # 4) Shape the text into a GlyphRun
-  gb =
-    Blendend.Text.GlyphBuffer.new!()
-    |> Blendend.Text.GlyphBuffer.set_utf8_text!(text_string)
-    |> Blendend.Text.Font.shape!(font_big)
 
-  run = Blendend.Text.GlyphRun.new!(gb)
-
+ run = Text.shape!(font_big, text_string)
   # 5) Build a transform for the outlines:
   #    - translate so the text sits roughly at (40, baseline_y)
   m =
@@ -37,7 +32,7 @@ draw 800, 800 do
 
   # 6) Extract glyph outlines into a Path
   path = Blendend.Path.new!()
-  :ok = Blendend.Text.Font.get_glyph_run_outlines(font_big, run, m, path)
+  :ok = Blendend.Text.Font.glyph_run_outlines(font_big, run, m, path)
 
   # 7) Stroke the outlines in a different color
   outlines_color = rgb(200, 230, 30, 255)

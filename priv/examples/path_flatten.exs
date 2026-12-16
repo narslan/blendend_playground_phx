@@ -1,6 +1,7 @@
 # path flattening demo
 alias Blendend.Path
-alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
+alias Blendend.Text
+alias Blendend.Text.{Face, Font, GlyphRun}
 alias BlendendPalette, as: Palette
 use BlendendPlaygroundPhx.Calculation.Macros
 
@@ -21,12 +22,7 @@ draw width, height do
 
   letter = "iEx"
 
-  gb =
-    GlyphBuffer.new!()
-    |> GlyphBuffer.set_utf8_text!(letter)
-    |> Font.shape!(font)
-
-  run = GlyphRun.new!(gb)
+  run = Text.shape!(font, letter)
 
   mtx =
     matrix do
@@ -34,9 +30,8 @@ draw width, height do
       scale(3.8, 3.8)
     end
 
-  p =
-    Path.new!()
-    |> Font.get_glyph_run_outlines!(font, run, mtx)
+  p = Path.new!()
+  p = Font.glyph_run_outlines!(font, run, mtx, p)
 
   # fill_path(p, fill: bg)
   #  shadow_path(p, 10.0, 1.0, 10.0, fill: rgb(0xFF,0xFF,0x68, 100))

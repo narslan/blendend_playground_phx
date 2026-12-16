@@ -1,8 +1,9 @@
 # This example demonstrates how to style glyphs one by one.
 # Shapes a string, walks glyph advances, and 
 # draws each outline with its own color.
-alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
+alias Blendend.Text.{Face, Font, GlyphRun}
 alias Blendend.{Canvas, Style, Matrix2D, Draw, Path}
+alias Blendend.Text
 
 draw 800, 400 do
   text_string = "Αα, Ββ, Γγ, Δδ, Εε, Ζζ, Θθ"
@@ -21,13 +22,10 @@ draw 800, 400 do
   upem = dm["units_per_em"]
   scale = size / upem
   # 4) Shape + extract advances (design units)
-  gb =
-    GlyphBuffer.new!()
-    |> GlyphBuffer.set_utf8_text!(text_string)
-    |> Font.shape!(font)
+  gr = Text.shape!(font, text_string)
 
   {glyph_infos, _total_advance} =
-    GlyphRun.new!(gb)
+    gr
     |> GlyphRun.inspect_run!()
     |> Enum.map(fn
       {:glyph, gid, {:advance_offset, {adv_x, _adv_y}, _off}} ->
@@ -54,7 +52,7 @@ draw 800, 400 do
       |> Matrix2D.translate!(gx, gy)
 
     path = Path.new!()
-    :ok = Font.get_glyph_outlines!(font, gid, m, path)
+    :ok = Font.glyph_outlines(font, gid, m, path)
     Canvas.Fill.path(canvas, path, fill: Blendend.Style.Color.random())
     pen_before + adv
   end)

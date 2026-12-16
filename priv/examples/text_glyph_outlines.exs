@@ -1,7 +1,8 @@
 # Text.GlyphOutlines example on https://fiddle.blend2d.com/.
 # Distorts glyph outline vertices with random jitter before filling the warped shape.
-alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
+alias Blendend.Text.{Face, Font}
 alias Blendend.{Canvas, Style, Matrix2D, Draw, Path}
+alias Blendend.Text
 
 draw 500, 140 do
   clear(fill: rgb(0, 0, 0))
@@ -10,14 +11,11 @@ draw 500, 140 do
   text_string = "Path distortion!"
   font = font("Alegreya", 65.0)
 
-  gr =
-    GlyphBuffer.new!()
-    |> GlyphBuffer.set_utf8_text!(text_string)
-    |> Font.shape!(font)
-    |> GlyphRun.new!()
+  gr = Text.shape!(font, text_string)
 
   m = Matrix2D.identity!()
-  path = Path.new!() |> Font.get_glyph_run_outlines!(font, gr, m)
+  path = Path.new!()
+ path = Font.glyph_run_outlines!(font, gr, m, path)
 
   count = Blendend.Path.vertex_count!(path)
 

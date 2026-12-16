@@ -264,9 +264,8 @@ defmodule BlendendPlaygroundPhx.Axis do
   end
 
   defp safe_text_advance(font, label) do
-    with {:ok, gb} <- Blendend.Text.GlyphBuffer.new(),
-         :ok <- Blendend.Text.GlyphBuffer.set_utf8_text(gb, label),
-         {:ok, %{"advance_x" => w}} <- Blendend.Text.Font.get_text_metrics(font, gb),
+    with {:ok, gb} <- Blendend.Text.GlyphBuffer.new(label),
+         {:ok, %{"advance_x" => w}} <- Blendend.Text.Font.text_metrics(font, gb),
          true <- is_number(w) do
       {:ok, w}
     else

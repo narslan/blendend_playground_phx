@@ -26,10 +26,10 @@ palette =
  
   clear(fill: bg)
 
-  title_font = font("Alegreya Sans", 60.0, "Black")
-  subtitle_font = font("Alegreya Sans", 24.0, "Bold Italic")
-  header_font = font("Alegreya Sans", 24.0, "Bold")
-  cell_font = font("Maple Mono", 30.0, "Thin")
+  title_font = font("Alegreya Sans", 60.0, "Regular")
+  subtitle_font = font("Alegreya Sans", 24.0, "Regular")
+  header_font = font("Alegreya Sans", 24.0, "Regular")
+  cell_font = font("Maple Mono", 30.0, "Regular")
 
   text(title_font, width / 2 - 50, 52, "Tables", fill: title_color)
   text(subtitle_font, 40, 78, "Tiler = Band scales for rows + columns", fill: subtitle_color)

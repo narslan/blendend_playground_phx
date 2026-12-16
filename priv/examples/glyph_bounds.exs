@@ -10,9 +10,9 @@ draw 1280, 1220 do
 
   font_bold = font("Maple Mono", 22.0)
   font_debug_color = hsv(240, 0.1, 1)
-  text = "⺀"
+  text = "b"
 
-  face = face("Lxgw Wen Kai Mono Tc")
+  face = face("Alegreya")
   font_debug = Blendend.Text.Font.create_with_features!(face, 282.0, [{"subs", 1}])
 
   TextBoundLayout.inspect(font_debug, font_bold, text, base_x, base_y, font_debug_color)

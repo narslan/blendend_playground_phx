@@ -7,7 +7,8 @@ defmodule BlendendPlaygroundPhx.Text.InlineLayout do
   horizontal anchor and advances by the widest script run.
   """
 
-  alias Blendend.Text.{Font, GlyphBuffer, GlyphRun}
+  alias Blendend.Text.{Font, GlyphRun}
+  alias Blendend.Text
 
   @default_script_scale 0.65
   @default_superscript_rise_factor 0.35
@@ -103,15 +104,10 @@ defmodule BlendendPlaygroundPhx.Text.InlineLayout do
   end
 
   defp draw_segment(text, font, x, y, state) when is_binary(text) do
-    buffer =
-      GlyphBuffer.new!()
-      |> GlyphBuffer.set_utf8_text!(text)
-      |> Font.shape!(font)
-
-    run = GlyphRun.new!(buffer)
+    run = Text.shape!(font, text)
     draw_opts = maybe_fill(state.fill)
     GlyphRun.fill!(state.canvas, font, x, y, run, draw_opts)
-    Font.get_text_metrics!(font, buffer)["advance_x"]
+    Text.metrics!(font, text)["advance_x"]
   end
 
   defp normalize_script_items(items) do
