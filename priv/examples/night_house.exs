@@ -190,7 +190,7 @@ draw width, height do
   noise_scale = 0.01
 
   palette =
-    Palette.random!("artists")
+    Palette.random!("fengmo")
     |> Map.get(:colors, [])
     |> Palette.from_hex_list_rgb()
 

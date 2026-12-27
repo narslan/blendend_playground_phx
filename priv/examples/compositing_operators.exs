@@ -68,6 +68,7 @@ tiler =
   )
 
 draw w, h do
+  clear(fill: rgb(250, 250, 252))
   title_font = font("AlegreyaSans", 40.0, "Regular")
   label_font = font("MapleMono", 16.0, "Regular")
 
@@ -88,6 +89,28 @@ draw w, h do
   src_img = Image.from_canvas!(src_canvas)
 
   dst_canvas = Canvas.new!(content_w, content_h)
+
+  checker_size = 10
+  light_sq = rgb(242, 243, 245)
+  dark_sq = rgb(224, 227, 232)
+
+  checker_canvas = Canvas.new!(content_w, content_h)
+  Canvas.clear!(checker_canvas, fill: light_sq)
+
+  dark_rects =
+    for cy <- 0..div(content_h - 1, checker_size),
+        cx <- 0..div(content_w - 1, checker_size),
+        rem(cx + cy, 2) == 1 do
+      {
+        cx * checker_size * 1.0,
+        cy * checker_size * 1.0,
+        min(checker_size, content_w - cx * checker_size) * 1.0,
+        min(checker_size, content_h - cy * checker_size) * 1.0
+      }
+    end
+
+  Fill.rect_array!(checker_canvas, dark_rects, fill: dark_sq)
+  checker_img = Image.from_canvas!(checker_canvas)
 
   for {op, idx} <- Enum.with_index(operators) do
     col = rem(idx, cols)
@@ -112,6 +135,8 @@ draw w, h do
    Canvas.blit_image!(dst_canvas, src_img, 0, 0, comp_op: op)
 
       # 3. Snapshot the finished tile and blit onto the main Draw canvas
+ # Blit pre-rendered checkerboard, then the composited tile result on top
+      blit_image(checker_img, 20, 40)
       tile_img = Image.from_canvas!(dst_canvas)
       blit_image(tile_img, 20, 40)
     end

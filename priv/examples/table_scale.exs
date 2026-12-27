@@ -8,7 +8,7 @@ height = 820
 draw width, height do
 
 palette =
-  Palette.fetch!("artists", "VanGogh")
+  Palette.fetch!("fengmo", "tsu_indigo")
   |> Map.get(:colors, [])
   |> Palette.from_hex_list_rgb()
   

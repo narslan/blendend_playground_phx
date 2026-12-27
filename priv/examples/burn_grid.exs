@@ -35,7 +35,7 @@ h = 800
 alias BlendendPlaygroundPhx.Demos.BurnGrid, as: Demo
 
 palette =
-  Palette.fetch!("artists", "burn_grid_demo")
+  Palette.fetch!("fengmo", "tsu_indigo")
   |> Map.get(:colors, [])
   |> Palette.from_hex_list_rgb()
 
