@@ -4,6 +4,7 @@
 alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
 alias Blendend.{Canvas, Style, Matrix2D, Draw, Path}
 alias Blendend.Text
+
 draw 800, 800 do
   # 1) Background
   clear(fill: rgb(242, 233, 226))
@@ -21,7 +22,7 @@ draw 800, 800 do
 
   # 4) Shape the text into a GlyphRun
 
- run = Text.shape!(font_big, text_string)
+  run = Text.shape!(font_big, text_string)
   # 5) Build a transform for the outlines:
   #    - translate so the text sits roughly at (40, baseline_y)
   m =

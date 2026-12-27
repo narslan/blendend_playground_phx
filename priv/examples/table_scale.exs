@@ -6,24 +6,22 @@ width = 1920
 height = 820
 
 draw width, height do
+  palette =
+    Palette.fetch!("fengmo", "tsu_indigo")
+    |> Map.get(:colors, [])
+    |> Palette.from_hex_list_rgb()
 
-palette =
-  Palette.fetch!("fengmo", "tsu_indigo")
-  |> Map.get(:colors, [])
-  |> Palette.from_hex_list_rgb()
-  
-
-  bg = palette |> Enum.at(1) |>rgb 
-  ink = palette |> Enum.at(0) |>rgb 
-  title_color = palette |> Enum.at(2) |>rgb 
-  subtitle_color = palette |> Enum.at(0) |>rgb 
+  bg = palette |> Enum.at(1) |> rgb
+  ink = palette |> Enum.at(0) |> rgb
+  title_color = palette |> Enum.at(2) |> rgb
+  subtitle_color = palette |> Enum.at(0) |> rgb
   # grid = alpha(ink, 10)
   # header_bg = scheme |> Enum.at(0)
   # stripe_bg = scheme |> Enum.at(2)
   grid = ink
-  header_bg = palette |> Enum.at(2) |>rgb 
-  stripe_bg = palette |> Enum.at(4) |>rgb 
- 
+  header_bg = palette |> Enum.at(2) |> rgb
+  stripe_bg = palette |> Enum.at(4) |> rgb
+
   clear(fill: bg)
 
   title_font = font("Alegreya Sans", 60.0, "Regular")

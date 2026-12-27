@@ -15,7 +15,7 @@ draw 500, 140 do
 
   m = Matrix2D.identity!()
   path = Path.new!()
- path = Font.glyph_run_outlines!(font, gr, m, path)
+  path = Font.glyph_run_outlines!(font, gr, m, path)
 
   count = Blendend.Path.vertex_count!(path)
 

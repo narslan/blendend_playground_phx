@@ -132,10 +132,10 @@ draw w, h do
       Fill.rect!(dst_canvas, 0, 0, box_w, box_h, fill: dest)
 
       # 2. Composite the full source image onto the destination layer with `op`
-   Canvas.blit_image!(dst_canvas, src_img, 0, 0, comp_op: op)
+      Canvas.blit_image!(dst_canvas, src_img, 0, 0, comp_op: op)
 
       # 3. Snapshot the finished tile and blit onto the main Draw canvas
- # Blit pre-rendered checkerboard, then the composited tile result on top
+      # Blit pre-rendered checkerboard, then the composited tile result on top
       blit_image(checker_img, 20, 40)
       tile_img = Image.from_canvas!(dst_canvas)
       blit_image(tile_img, 20, 40)

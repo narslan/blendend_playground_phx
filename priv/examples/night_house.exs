@@ -110,7 +110,11 @@ defmodule BlendendPlaygroundPhx.Demos.NightHouse do
       translate(x_translate_amount, w2)
       h2 = w / 2 * rand_between(0.5, 1)
       translate(w / 4, h2)
-      rect_center(0, 0, w / 4, h2, fill: hsv(h5, s5, v5, Enum.random(0..255)), comp_op: :color_burn)
+
+      rect_center(0, 0, w / 4, h2,
+        fill: hsv(h5, s5, v5, Enum.random(0..255)),
+        comp_op: :color_burn
+      )
     end
   end
 
