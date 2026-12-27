@@ -1,7 +1,10 @@
 # Compositing operator demo / mini tutorial.
 #
-# Each tile draws the same destination (yellow) and source (cyan).
+# Each tile draws the same destination (yellow) and source (cyan) into
+# isolated full-tile layers so compositing operators match W3C layer semantics.
 
+alias Blendend.{Canvas, Image}
+alias Blendend.Canvas.Fill
 alias BlendendPlaygroundPhx.Tiler
 
 operators = [
@@ -72,6 +75,20 @@ draw w, h do
 
   line(pad_x, 78, grid_w - pad_x, 78, stroke: ink, stroke_width: 1.0)
 
+  # Pre-render the isolated source layer once (shared across all tiles)
+  sample_cell = Tiler.cell!(tiler, 0, 0)
+  content_w = trunc(sample_cell.w - 32)
+  content_h = trunc(sample_cell.h - 70)
+  box_w = content_w * 0.75
+  box_h = content_h * 0.75
+
+  src_canvas = Canvas.new!(content_w, content_h)
+  Canvas.clear!(src_canvas)
+  Fill.rect!(src_canvas, content_w - box_w, content_h - box_h, box_w, box_h, fill: src)
+  src_img = Image.from_canvas!(src_canvas)
+
+  dst_canvas = Canvas.new!(content_w, content_h)
+
   for {op, idx} <- Enum.with_index(operators) do
     col = rem(idx, cols)
     row = div(idx, cols)
@@ -84,24 +101,19 @@ draw w, h do
         stroke_width: 2.0
       )
 
-      op_label = ":" <> Atom.to_string(op)
+      op_label = Atom.to_string(op)
       text(label_font, 16, 24, op_label, fill: ink)
 
-      content_w = cell.w - 32
-      content_h = cell.h - 70
+      # 1. Reset isolated destination layer and draw the yellow square
+      Canvas.clear!(dst_canvas)
+      Fill.rect!(dst_canvas, 0, 0, box_w, box_h, fill: dest)
 
-      translate 20, 40 do
-        rect(0, 0, content_w * 0.75, content_h * 0.75, fill: dest)
+      # 2. Composite the full source image onto the destination layer with `op`
+   Canvas.blit_image!(dst_canvas, src_img, 0, 0, comp_op: op)
 
-        rect(
-          content_w - content_w * 0.75,
-          content_h - content_h * 0.75,
-          content_w * 0.75,
-          content_h * 0.75,
-          fill: src,
-          comp_op: op
-        )
-      end
+      # 3. Snapshot the finished tile and blit onto the main Draw canvas
+      tile_img = Image.from_canvas!(dst_canvas)
+      blit_image(tile_img, 20, 40)
     end
   end
 end
