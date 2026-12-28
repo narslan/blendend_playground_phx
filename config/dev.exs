@@ -16,8 +16,7 @@ config :blendend_playground_phx, BlendendPlaygroundPhxWeb.Endpoint,
   secret_key_base: "da4MWncE+HZbYFmG+BJk2ns2pYI5H3ekWqfRdoQbVaqpfoN6BFNwG5gCjuGDV8Qm",
   watchers: [
     esbuild:
-      {Esbuild, :install_and_run, [:blendend_playground_phx, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:blendend_playground_phx, ~w(--watch)]}
+      {Esbuild, :install_and_run, [:blendend_playground_phx, ~w(--sourcemap=inline --watch)]}
   ]
 
 # ## SSL Support
