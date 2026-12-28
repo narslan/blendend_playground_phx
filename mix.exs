@@ -47,14 +47,6 @@ defmodule BlendendPlaygroundPhx.MixProject do
       {:lazy_html, ">= 0.1.0", only: :test},
       {:phoenix_live_dashboard, "~> 0.8.3"},
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
-      {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
-      {:heroicons,
-       github: "tailwindlabs/heroicons",
-       tag: "v2.2.0",
-       sparse: "optimized",
-       app: false,
-       compile: false,
-       depth: 1},
       {:req, "~> 0.5"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
@@ -78,14 +70,12 @@ defmodule BlendendPlaygroundPhx.MixProject do
   defp aliases do
     [
       setup: ["deps.get", "assets.setup", "assets.build"],
-      "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
+      "assets.setup": ["esbuild.install --if-missing"],
       "assets.build": [
         "compile",
-        "tailwind blendend_playground_phx",
         "esbuild blendend_playground_phx"
       ],
       "assets.deploy": [
-        "tailwind blendend_playground_phx --minify",
         "esbuild blendend_playground_phx --minify",
         "phx.digest"
       ],

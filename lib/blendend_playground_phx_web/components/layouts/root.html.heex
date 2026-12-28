@@ -4,62 +4,56 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
-    <.live_title default="BlendendPlaygroundPhx" suffix=" · Phoenix Framework">
-      {assigns[:page_title]}
-    </.live_title>
+    <.live_title default="BlendendPlaygroundPhx" suffix=" · Phoenix Framework" phx-no-format>{assigns[:page_title]}</.live_title>
+    <script>
+      (() => {
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+        window.getEffectiveTheme = () => {
+          const saved = localStorage.getItem("phx:theme");
+          if (saved === "light" || saved === "dark") return saved;
+          return media.matches ? "dark" : "light";
+        };
+
+        const applyTheme = (theme) => {
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.dataset.theme = theme;
+          } else {
+            delete document.documentElement.dataset.theme;
+          }
+          window.dispatchEvent(
+            new CustomEvent("phx:theme-changed", {
+              detail: { theme: window.getEffectiveTheme() }
+            })
+          );
+        };
+
+        applyTheme(localStorage.getItem("phx:theme"));
+
+        media.addEventListener("change", () => {
+          if (!localStorage.getItem("phx:theme")) applyTheme("system");
+        });
+
+        window.addEventListener("storage", (e) => {
+          if (e.key === "phx:theme") applyTheme(e.newValue);
+        });
+
+        window.addEventListener("phx:set-theme", (e) => {
+          const next = e.detail && e.detail.theme;
+          if (next === "light" || next === "dark") {
+            localStorage.setItem("phx:theme", next);
+          } else {
+            localStorage.removeItem("phx:theme");
+          }
+          applyTheme(next);
+        });
+      })();
+    </script>
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
     </script>
-    <script>
-      (() => {
-        const setTheme = (theme) => {
-          if (theme === "system") {
-            localStorage.removeItem("phx:theme");
-            document.documentElement.removeAttribute("data-theme");
-          } else {
-            localStorage.setItem("phx:theme", theme);
-            document.documentElement.setAttribute("data-theme", theme);
-          }
-        };
-        if (!document.documentElement.hasAttribute("data-theme")) {
-          setTheme(localStorage.getItem("phx:theme") || "system");
-        }
-        window.addEventListener("storage", (e) => e.key === "phx:theme" && setTheme(e.newValue || "system"));
-
-        window.addEventListener("phx:set-theme", (e) => setTheme(e.target.dataset.phxTheme));
-      })();
-    </script>
   </head>
   <body>
-    <nav class="relative z-10 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-      <a href={~p"/"} class="group inline-flex items-center gap-3">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-content">
-          BP
-        </span>
-        <span class="leading-tight">
-          <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-base-content/60">
-            Blendend
-          </span>
-          <span class="block text-sm font-semibold">Playground</span>
-        </span>
-      </a>
-      <div class="hidden items-center gap-8 text-sm font-semibold md:flex">
-        <a href={~p"/playground"} class="transition hover:text-primary">Playground</a>
-        <a href={~p"/swatches"} class="transition hover:text-primary">Swatches</a>
-        <a href={~p"/fonts"} class="transition hover:text-primary">Fonts</a>
-        <a
-          href="https://hexdocs.pm/blendend/readme.html"
-          target="_blank"
-          rel="noreferrer"
-          class="transition hover:text-primary"
-        >
-          Docs
-        </a>
-      </div>
-      <div class="flex items-center gap-3">
-        <Layouts.theme_toggle />
-      </div>
-    </nav>
     {@inner_content}
   </body>
 </html>
