@@ -1244,3 +1244,138 @@ body {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
 }
+
+/* ==========================================================================
+   13. Core Components (Flash Toasts, Inputs, Editor Gutter, Icons)
+   ========================================================================== */
+.flash-toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  width: min(24rem, calc(100vw - 2rem));
+  cursor: pointer;
+}
+
+.flash-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+
+  &.is-info {
+    border-color: var(--ink-secondary);
+  }
+
+  &.is-error {
+    color: var(--accent-seal);
+    background: var(--accent-seal-soft);
+    border-color: var(--accent-seal);
+  }
+}
+
+.flash-body {
+  flex: 1;
+  min-width: 0;
+
+  & .flash-title {
+    margin: 0 0 0.15rem;
+    font-weight: 600;
+  }
+
+  & .flash-msg {
+    margin: 0;
+  }
+}
+
+.flash-close {
+  padding: 0.1rem;
+  color: inherit;
+  opacity: 0.65;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.field-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--accent-seal);
+}
+
+.editor-with-gutter {
+  position: relative;
+  width: 100%;
+}
+
+.editor-gutter {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 1px;
+  width: 3rem;
+  padding: 0.75rem 0.5rem;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.5rem;
+  color: var(--ink-muted);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+
+  & #playground-code-gutter-inner > div {
+    height: 1.5rem;
+    line-height: 1.5rem;
+  }
+}
+
+.playground-editor {
+  display: block;
+  width: 100%;
+  min-height: 34rem;
+  padding: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.5rem;
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+
+  &.has-gutter {
+    padding-left: 3.65rem;
+  }
+}
