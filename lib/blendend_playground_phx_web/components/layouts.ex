@@ -39,9 +39,7 @@ defmodule BlendendPlaygroundPhxWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header></header>
-
-    <main class="app-shell">
+    <main class={["app-shell", @fluid && "is-fluid"]}>
       {render_slot(@inner_block)}
     </main>
 
@@ -76,8 +74,7 @@ defmodule BlendendPlaygroundPhxWeb.Layouts do
         phx-connected={hide("#client-error") |> JS.set_attribute({"hidden", ""})}
         hidden
       >
-        Attempting to reconnect
-        <.icon name="hero-arrow-path" class="ml-1 size-3 motion-safe:animate-spin" />
+        Attempting to reconnect <.icon name="hero-arrow-path" class="icon-xs is-spinning" />
       </.flash>
 
       <.flash
@@ -91,8 +88,7 @@ defmodule BlendendPlaygroundPhxWeb.Layouts do
         phx-connected={hide("#server-error") |> JS.set_attribute({"hidden", ""})}
         hidden
       >
-        Attempting to reconnect
-        <.icon name="hero-arrow-path" class="ml-1 size-3 motion-safe:animate-spin" />
+        Attempting to reconnect <.icon name="hero-arrow-path" class="icon-xs is-spinning" />
       </.flash>
     </div>
     """

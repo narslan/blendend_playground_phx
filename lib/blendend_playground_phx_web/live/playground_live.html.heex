@@ -1,299 +1,206 @@
 <Layouts.app flash={@flash} fluid={@view_mode == "preview"}>
-  <div class="app-shell">
-    <StudioComponents.studio_header active_tab={:playground}></StudioComponents.studio_header>
+  <StudioComponents.studio_header active_tab={:playground} />
 
-    <div
-      id="playground-topbar"
-      class=""
-    >
-      <div class="">
-        <div class="">
-          <p class="">
-            Playground
-          </p>
-          <.form
-            for={@form}
-            id="playground-example-form"
-            phx-change="select-example"
-            class=""
-          >
-            <.input
-              field={@form[:example]}
-              id="playground-example"
-              type="select"
-              options={@example_options}
-              class=""
-            />
-          </.form>
-          <.form
-            for={@save_form}
-            id="playground-save-form"
-            phx-submit="save-as"
-            class=""
-          >
-            <.input
-              field={@save_form[:name]}
-              id="playground-save-name"
-              type="text"
-              placeholder="New example name"
-              autocomplete="off"
-              class=""
-            />
-            <button
-              type="submit"
-              id="playground-save-button"
-              phx-disable-with="Saving..."
-              class=""
-            >
-              Save to
-            </button>
-          </.form>
-        </div>
+  <section id="playground-topbar" class="card playground-topbar">
+    <div class="playground-controls">
+      <span class="badge">Playground</span>
 
-        <div class="">
-          <div
-            id="playground-view-toggle"
-            class=""
-          >
-            <button
-              type="button"
-              id="playground-view-split"
-              phx-click="set-view-mode"
-              phx-value-mode="split"
-              aria-pressed={@view_mode == "split"}
-              class={[
-                "",
-                @view_mode == "split" &&
-                  "",
-                @view_mode != "split" &&
-                  ""
-              ]}
-            >
-              <.icon name="hero-code-bracket-square" class="" /> Split
-            </button>
-            <button
-              type="button"
-              id="playground-view-preview"
-              phx-click="set-view-mode"
-              phx-value-mode="preview"
-              aria-pressed={@view_mode == "preview"}
-              class={[
-                "",
-                @view_mode == "preview" &&
-                  "",
-                @view_mode != "preview" &&
-                  ""
-              ]}
-            >
-              <.icon name="hero-photo" class="" /> Full width
-            </button>
-          </div>
+      <.form
+        for={@form}
+        id="playground-example-form"
+        phx-change="select-example"
+        class="playground-inline-form"
+      >
+        <.input
+          field={@form[:example]}
+          id="playground-example"
+          type="select"
+          options={@example_options}
+          class="swatch-select"
+        />
+      </.form>
 
-          <p class="">
-            Every edit triggers the renderer · {length(@examples)} examples
-          </p>
-        </div>
-      </div>
+      <.form
+        for={@save_form}
+        id="playground-save-form"
+        phx-submit="save-as"
+        class="playground-inline-form"
+      >
+        <.input
+          field={@save_form[:name]}
+          id="playground-save-name"
+          type="text"
+          placeholder="New example name"
+          autocomplete="off"
+          class="playground-input"
+        />
+        <button type="submit" id="playground-save-button" phx-disable-with="Saving..." class="btn">
+          Save to
+        </button>
+      </.form>
     </div>
 
-    <div
-      id="playground-layout"
-      class={[
-        "mt-4 grid gap-6",
-        @view_mode == "split" && "lg:grid-cols-[0.9fr_1.1fr]",
-        @view_mode == "preview" && "lg:grid-cols-1"
-      ]}
-    >
-      <div
-        :if={@view_mode == "split"}
-        id="playground-editor-pane"
-        class=""
-      >
-        <div class="">
-          <h2 class="">
-            Source
-          </h2>
-          <div class="">
-            <button
-              type="button"
-              id="playground-editor-toggle-size"
-              phx-click="toggle-editor-size"
-              aria-pressed={@editor_expanded?}
-              class={[
-                "",
-                @editor_expanded? &&
-                  "",
-                @editor_expanded? != true &&
-                  ""
-              ]}
-            >
-              <.icon name="hero-arrows-pointing-out" class="" />
-              <%= if @editor_expanded? do %>
-                Collapse
-              <% else %>
-                Expand
-              <% end %>
-            </button>
-
-            <button
-              type="submit"
-              form="playground-form"
-              id="playground-format"
-              phx-disable-with="Formatting..."
-              name="action"
-              value="format"
-              class=""
-            >
-              <.icon name="hero-sparkles" class="" /> Format
-            </button>
-
-            <button
-              type="submit"
-              form="playground-form"
-              id="playground-update"
-              phx-disable-with="Saving..."
-              name="action"
-              value="save"
-              class=""
-            >
-              Update
-            </button>
-          </div>
-        </div>
-
-        <.form
-          for={@form}
-          id="playground-form"
-          phx-change="code-change"
-          phx-submit="save-code"
-          class=""
+    <div class="playground-actions">
+      <div id="playground-view-toggle" class="segmented-group" role="group" aria-label="View mode">
+        <button
+          type="button"
+          id="playground-view-split"
+          phx-click="set-view-mode"
+          phx-value-mode="split"
+          aria-pressed={@view_mode == "split"}
+          class="segmented-btn"
         >
-          <.input
-            field={@form[:code]}
-            id="playground-code"
-            type="textarea"
-            gutter={true}
-            rows={48}
-            phx-debounce="400"
-            phx-hook="PlaygroundEditor"
-            data-indent="2"
-            data-cursor-id="playground-code-cursor"
-            class={[
-              "",
-              @editor_expanded? && "",
-              @editor_expanded? != true && "",
-              "",
-              ""
-            ]}
-          />
-
-          <div class="">
-            <p class="">
-              Tab/Shift+Tab indent · Ctrl/Cmd+S save · Ctrl/Cmd+Shift+Enter format
-            </p>
-            <p
-              id="playground-code-cursor"
-              class=""
-            >
-              Ln 1, Col 1
-            </p>
-          </div>
-        </.form>
+          Split
+        </button>
+        <button
+          type="button"
+          id="playground-view-preview"
+          phx-click="set-view-mode"
+          phx-value-mode="preview"
+          aria-pressed={@view_mode == "preview"}
+          class="segmented-btn"
+        >
+          Full width
+        </button>
       </div>
 
-      <div
-        id="playground-preview-pane"
-        class=""
-      >
-        <div class="">
-          <h2 class="">
-            Preview
-          </h2>
-          <div class="">
-            <button
-              type="button"
-              id="playground-render"
-              phx-click="render"
-              phx-disable-with="Rendering..."
-              disabled={@rendering?}
-              class={[
-                "",
-                @rendering? &&
-                  ""
-              ]}
-            >
-              <.icon
-                name="hero-arrow-path"
-                class={["size-4 opacity-70", @rendering? && "animate-spin"]}
-              /> Render
-            </button>
-            <%= if @rendering? do %>
-              <p id="playground-rendering-status" class="">
-                Rendering…
-              </p>
-            <% else %>
-              <%= if @render_ms && @image_base64 do %>
-                <p id="playground-render-time" class="">
-                  Render: {@render_ms} ms
-                </p>
-              <% end %>
-            <% end %>
-          </div>
+      <span class="hint-text">
+        Every edit triggers the renderer · {length(@examples)} examples
+      </span>
+    </div>
+  </section>
+
+  <div id="playground-layout" class={["playground-grid", @view_mode == "preview" && "is-preview"]}>
+    <section :if={@view_mode == "split"} id="playground-editor-pane" class="card">
+      <div class="card-header">
+        <h2>Source</h2>
+        <div class="pane-actions">
+          <button
+            type="button"
+            id="playground-editor-toggle-size"
+            phx-click="toggle-editor-size"
+            aria-pressed={@editor_expanded?}
+            class="btn"
+          >
+            <.icon name="hero-arrows-pointing-out" class="icon-xs" />
+            {if @editor_expanded?, do: "Collapse", else: "Expand"}
+          </button>
+
+          <button
+            type="submit"
+            form="playground-form"
+            id="playground-format"
+            phx-disable-with="Formatting..."
+            name="action"
+            value="format"
+            class="btn"
+          >
+            <.icon name="hero-sparkles" class="icon-xs" /> Format
+          </button>
+
+          <button
+            type="submit"
+            form="playground-form"
+            id="playground-update"
+            phx-disable-with="Saving..."
+            name="action"
+            value="save"
+            class="btn btn-primary"
+          >
+            Update
+          </button>
         </div>
-        <div class="">
-          <%= if @submitted? do %>
-            <%= if @image_base64 do %>
-              <div
-                id="playground-render-frame"
-                class=""
-              >
-                <img
-                  id="playground-render-image"
-                  src={"data:image/png;base64," <> @image_base64}
-                  alt="Rendered preview"
-                  class=""
-                />
-                <%= if @rendering? do %>
-                  <div class="">
-                    <div class="">
-                      <.icon name="hero-arrow-path" class="" /> Rendering
-                    </div>
-                  </div>
-                <% end %>
+      </div>
+
+      <.form for={@form} id="playground-form" phx-change="code-change" phx-submit="save-code">
+        <.input
+          field={@form[:code]}
+          id="playground-code"
+          type="textarea"
+          gutter={true}
+          rows={48}
+          phx-debounce="400"
+          phx-hook="PlaygroundEditor"
+          data-indent="2"
+          data-cursor-id="playground-code-cursor"
+          class={["playground-editor", @editor_expanded? && "is-expanded"]}
+        />
+
+        <div class="editor-footer">
+          <span class="hint-text">
+            Tab/Shift+Tab indent · Ctrl/Cmd+S save · Ctrl/Cmd+Shift+Enter format
+          </span>
+          <span id="playground-code-cursor" class="badge swatch-hex-badge">
+            Ln 1, Col 1
+          </span>
+        </div>
+      </.form>
+    </section>
+
+    <section id="playground-preview-pane" class="card">
+      <div class="card-header">
+        <h2>Preview</h2>
+        <div class="pane-actions">
+          <%= if @rendering? do %>
+            <span id="playground-rendering-status" class="badge inline-status">
+              <.icon name="hero-arrow-path" class="icon-xs is-spinning" /> Rendering…
+            </span>
+          <% else %>
+            <span
+              :if={@render_ms && @image_base64}
+              id="playground-render-time"
+              class="badge swatch-hex-badge"
+            >
+              Render: {@render_ms} ms
+            </span>
+          <% end %>
+
+          <button
+            type="button"
+            id="playground-render"
+            phx-click="render"
+            phx-disable-with="Rendering..."
+            disabled={@rendering?}
+            class="btn"
+          >
+            <.icon name="hero-arrow-path" class={["icon-xs", @rendering? && "is-spinning"]} />
+            Render
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <%= if @submitted? do %>
+          <%= if @image_base64 do %>
+            <div id="playground-render-frame" class="render-frame">
+              <img
+                id="playground-render-image"
+                src={"data:image/png;base64," <> @image_base64}
+                alt="Rendered preview"
+              />
+              <div :if={@rendering?} class="render-overlay">
+                <span class="badge inline-status">
+                  <.icon name="hero-arrow-path" class="icon-xs is-spinning" /> Rendering
+                </span>
+              </div>
+            </div>
+          <% else %>
+            <%= if @rendering? do %>
+              <div id="playground-render-loading" class="empty-state">
+                <.icon name="hero-arrow-path" class="icon-md is-spinning" />
+                <p>Rendering…</p>
+                <p class="hint-text">Generating a fresh preview for this sketch.</p>
               </div>
             <% else %>
-              <%= if @rendering? do %>
-                <div
-                  id="playground-render-loading"
-                  class=""
-                >
-                  <div class="">
-                    <.icon name="hero-arrow-path" class="" />
-                    <div>
-                      <p class="">Rendering…</p>
-                      <p class="">
-                        Generating a fresh preview for this sketch.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              <% else %>
-                <div
-                  id="playground-render-error"
-                  class=""
-                >
-                  <p class="">Render failed</p>
-                  <p class="">{@error}</p>
-                </div>
-              <% end %>
+              <div id="playground-render-error" class="alert-error">
+                <strong>Render failed:</strong> {@error}
+              </div>
             <% end %>
-          <% else %>
-            <p class="">
-              Rendering will begin once the LiveView connects.
-            </p>
           <% end %>
-        </div>
+        <% else %>
+          <p class="hint-text">Rendering will begin once the LiveView connects.</p>
+        <% end %>
       </div>
-    </div>
+    </section>
   </div>
 </Layouts.app>

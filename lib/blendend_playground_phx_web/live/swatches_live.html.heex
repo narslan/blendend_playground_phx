@@ -1,67 +1,64 @@
 <Layouts.app flash={@flash}>
-  <div class="app-shell">
-    <StudioComponents.studio_header active_tab={:playground}></StudioComponents.studio_header>
+  <StudioComponents.studio_header active_tab={:swatches} />
 
-    <div class="">
-      <div class="">
-        <p class="">
-          Swatches
-        </p>
-        <p class="">
-          Pick a palette source and palette to render swatches.
-        </p>
-      </div>
+  <section class="card playground-topbar">
+    <div>
+      <span class="badge">Swatches</span>
+      <p class="meta-line">
+        Pick a palette source and palette to render swatches.
+      </p>
     </div>
+  </section>
 
-    <div class="">
-      <div class="">
-        <h2 class="">
-          Controls
-        </h2>
-        <.form for={@form} id="swatches-form" phx-change="change" class="">
-          <.input
-            field={@form[:source]}
-            id="swatches-source"
-            type="select"
-            options={@sources}
-            class=""
-          />
-          <.input
-            field={@form[:name]}
-            id="swatches-name"
-            type="select"
-            options={@available_names}
-            class=""
-          />
-          <p class="">
-            {length(@sources)} sources · {length(@available_names)} schemes
-          </p>
-        </.form>
+  <div class="studio-split-grid">
+    <section class="card">
+      <div class="card-header">
+        <h2>Controls</h2>
       </div>
 
-      <div class="">
-        <h2 class="">
-          Preview
-        </h2>
-        <div class="">
-          <%= if @image_base64 do %>
-            <div class="">
-              <img
-                src={"data:image/png;base64," <> @image_base64}
-                alt="Swatch preview"
-                class=""
-              />
-            </div>
-          <% else %>
-            <div class="">
-              <p class="">No swatch rendered yet</p>
-              <p class="">
-                {if @error, do: @error, else: "Select a source and palette to render."}
-              </p>
-            </div>
-          <% end %>
-        </div>
+      <.form for={@form} id="swatches-form" phx-change="change" class="swatch-controls-form">
+        <.input
+          field={@form[:source]}
+          id="swatches-source"
+          type="select"
+          label="Source"
+          options={@sources}
+          class="swatch-select"
+        />
+        <.input
+          field={@form[:name]}
+          id="swatches-name"
+          type="select"
+          label="Palette"
+          options={@available_names}
+          class="swatch-select"
+        />
+        <p class="hint-text">
+          {length(@sources)} sources · {length(@available_names)} schemes
+        </p>
+      </.form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Preview</h2>
       </div>
-    </div>
+
+      <div class="canvas-stage">
+        <%= if @image_base64 do %>
+          <img
+            src={"data:image/png;base64," <> @image_base64}
+            alt="Swatch preview"
+          />
+        <% else %>
+          <div class="empty-state">
+            <p><strong>No swatch rendered yet</strong></p>
+            <p class="hint-text">
+              {if @error, do: @error, else: "Select a source and palette to render."}
+            </p>
+          </div>
+        <% end %>
+      </div>
+    </section>
   </div>
 </Layouts.app>
