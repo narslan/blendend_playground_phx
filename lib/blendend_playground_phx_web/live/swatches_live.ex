@@ -1,5 +1,6 @@
 defmodule BlendendPlaygroundPhxWeb.SwatchesLive do
   use BlendendPlaygroundPhxWeb, :live_view
+  alias BlendendPlaygroundPhxWeb.StudioComponents
 
   @impl true
   def mount(_params, _session, socket) do

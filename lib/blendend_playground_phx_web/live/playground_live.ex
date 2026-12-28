@@ -1,5 +1,6 @@
 defmodule BlendendPlaygroundPhxWeb.PlaygroundLive do
   use BlendendPlaygroundPhxWeb, :live_view
+  alias BlendendPlaygroundPhxWeb.StudioComponents
 
   @view_modes ~w(split preview)
 

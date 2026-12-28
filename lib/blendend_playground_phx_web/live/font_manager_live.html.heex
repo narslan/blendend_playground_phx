@@ -1,290 +1,294 @@
 <Layouts.app flash={@flash} fluid>
-  <div class="">
-    <div class="">
-      <p class="">
-        Fonts
-      </p>
-      <p class="">
-        Browse scanned fonts, inspect their file paths, and render a Blendend preview.
-      </p>
-    </div>
-
-    <button
-      type="button"
-      id="fonts-refresh"
-      phx-click="refresh-fonts"
-      class=""
-    >
-      <.icon name="hero-arrow-path" class="" /> Rescan
-    </button>
-  </div>
-
-  <div class="">
+  <div class="app-shell">
+    <StudioComponents.studio_header active_tab={:fonts}></StudioComponents.studio_header>
     <div class="">
       <div class="">
-        <h2 class="">
-          Families
-        </h2>
         <p class="">
-          {length(@filtered_fonts)}
+          Fonts
+        </p>
+        <p class="">
+          Browse scanned fonts, inspect their file paths, and render a Blendend preview.
         </p>
       </div>
 
-      <.form for={@list_form} id="fonts-filter-form" phx-change="filter-change" class="">
-        <.input
-          field={@list_form[:filter]}
-          id="fonts-filter"
-          type="text"
-          placeholder="Filter by family…"
-          phx-debounce="120"
-          class=""
-        />
-      </.form>
-
-      <div
-        id="fonts-list"
+      <button
+        type="button"
+        id="fonts-refresh"
+        phx-click="refresh-fonts"
         class=""
       >
-        <%= for font <- @filtered_fonts do %>
-          <button
-            type="button"
-            id={"font-#{font.id}"}
-            phx-click="select-font"
-            phx-value-id={font.id}
-            class={[
-              "",
-              font.id == @selected_font_id &&
-                "",
-              font.id != @selected_font_id &&
-                ""
-            ]}
-          >
-            <div class="">
-              <p class="">
-                {font.family}
-              </p>
-              <p class="">
-                {length(font.variations)} variations
-              </p>
-            </div>
-            <.icon
-              name="hero-chevron-right"
-              class={[
-                "size-4 opacity-60 transition group-hover:opacity-100",
-                font.id == @selected_font_id && "opacity-100"
-              ]}
-            />
-          </button>
-        <% end %>
-
-        <%= if @filtered_fonts == [] do %>
-          <div class="">
-            No fonts match this filter.
-          </div>
-        <% end %>
-      </div>
+        <.icon name="hero-arrow-path" class="" /> Rescan
+      </button>
     </div>
 
     <div class="">
-      <h2 class="">
-        Preview
-      </h2>
-
-      <%= if @selected_font do %>
+      <div class="">
         <div class="">
+          <h2 class="">
+            Families
+          </h2>
+          <p class="">
+            {length(@filtered_fonts)}
+          </p>
+        </div>
+
+        <.form for={@list_form} id="fonts-filter-form" phx-change="filter-change" class="">
+          <.input
+            field={@list_form[:filter]}
+            id="fonts-filter"
+            type="text"
+            placeholder="Filter by family…"
+            phx-debounce="120"
+            class=""
+          />
+        </.form>
+
+        <div
+          id="fonts-list"
+          class=""
+        >
+          <%= for font <- @filtered_fonts do %>
+            <button
+              type="button"
+              id={"font-#{font.id}"}
+              phx-click="select-font"
+              phx-value-id={font.id}
+              class={[
+                "",
+                font.id == @selected_font_id &&
+                  "",
+                font.id != @selected_font_id &&
+                  ""
+              ]}
+            >
+              <div class="">
+                <p class="">
+                  {font.family}
+                </p>
+                <p class="">
+                  {length(font.variations)} variations
+                </p>
+              </div>
+              <.icon
+                name="hero-chevron-right"
+                class={[
+                  "size-4 opacity-60 transition group-hover:opacity-100",
+                  font.id == @selected_font_id && "opacity-100"
+                ]}
+              />
+            </button>
+          <% end %>
+
+          <%= if @filtered_fonts == [] do %>
+            <div class="">
+              No fonts match this filter.
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="">
+        <h2 class="">
+          Preview
+        </h2>
+
+        <%= if @selected_font do %>
           <div class="">
             <div class="">
-              <h3 class="">
-                Controls
-              </h3>
-
-              <button
-                type="button"
-                id="font-controls-toggle"
-                phx-click="toggle-controls"
-                class=""
-              >
-                <.icon
-                  name={if @controls_open?, do: "hero-chevron-up", else: "hero-chevron-down"}
-                  class=""
-                />
-                {if @controls_open?, do: "Hide", else: "Show"}
-              </button>
-            </div>
-
-            <%= if @controls_open? do %>
-              <.form
-                for={@preview_form}
-                id="font-preview-form"
-                phx-change="preview-change"
-                class=""
-              >
-                <div class="">
-                  <.input
-                    field={@preview_form[:style]}
-                    id="font-variation"
-                    type="select"
-                    label="Variation"
-                    options={@style_options}
-                    class=""
-                  />
-
-                  <div class="">
-                    <div class="">
-                      <p class="">Size</p>
-                      <p class="">
-                        {@font_size}
-                      </p>
-                    </div>
-
-                    <.input
-                      field={@preview_form[:size]}
-                      id="font-size"
-                      type="range"
-                      min="8"
-                      max="120"
-                      step="1"
-                      phx-debounce="120"
-                      class=""
-                    />
-                  </div>
-                </div>
-              </.form>
-
               <div class="">
-                <div class="">
-                  <p class="">Family</p>
-                  <p class="">{@selected_font.family}</p>
-                </div>
-                <%= if @selected_style do %>
-                  <div class="">
-                    <p class="">Style</p>
-                    <p class="">{@selected_style}</p>
-                  </div>
-                <% end %>
-                <%= with %{variations: vars} <- @selected_font,
-                         var when not is_nil(var) <- Enum.find(vars, &(&1.style == @selected_style)) do %>
-                  <div class="">
-                    <p class="">Path</p>
-                    <p class="">
-                      {var.path}
-                    </p>
-                  </div>
-                <% end %>
-              </div>
-            <% else %>
-              <div class="">
-                <p class=""><span>{@font_size}</span></p>
-                <p class="">
-                  {@selected_style}
-                </p>
-              </div>
-            <% end %>
-          </div>
+                <h3 class="">
+                  Controls
+                </h3>
 
-          <div class="">
-            <div class="">
-              <div>
-                <p class="">
-                  {@selected_font.family}
-                </p>
-                <p class="">
-                  {length(@selected_font.variations)} variations · rendering with Blendend
-                </p>
-              </div>
-            </div>
-
-            <div class="">
-              <div class="">
-                <img
-                  id="font-preview-img"
-                  src={@preview_base64 && "data:image/png;base64," <> @preview_base64}
-                  alt="Font preview"
-                  class={[
-                    "absolute inset-0 h-full w-full object-contain transition-opacity",
-                    @preview_base64 && "opacity-100",
-                    !@preview_base64 && "opacity-0"
-                  ]}
-                />
-
-                <div
-                  :if={!@preview_base64}
+                <button
+                  type="button"
+                  id="font-controls-toggle"
+                  phx-click="toggle-controls"
                   class=""
                 >
-                  Select a font to see its preview.
-                </div>
+                  <.icon
+                    name={if @controls_open?, do: "hero-chevron-up", else: "hero-chevron-down"}
+                    class=""
+                  />
+                  {if @controls_open?, do: "Hide", else: "Show"}
+                </button>
               </div>
 
-              <.form
-                for={@preview_form}
-                id="font-preview-colors-form"
-                phx-change="preview-change"
-                class=""
-              >
-                <.input
-                  field={@preview_form[:bg]}
-                  id="font-preview-bg"
-                  type="color"
-                  label="Background"
-                  phx-debounce="60"
+              <%= if @controls_open? do %>
+                <.form
+                  for={@preview_form}
+                  id="font-preview-form"
+                  phx-change="preview-change"
                   class=""
-                />
+                >
+                  <div class="">
+                    <.input
+                      field={@preview_form[:style]}
+                      id="font-variation"
+                      type="select"
+                      label="Variation"
+                      options={@style_options}
+                      class=""
+                    />
 
-                <.input
-                  field={@preview_form[:fg]}
-                  id="font-preview-fg"
-                  type="color"
-                  label="Foreground"
-                  phx-debounce="60"
-                  class=""
-                />
-              </.form>
+                    <div class="">
+                      <div class="">
+                        <p class="">Size</p>
+                        <p class="">
+                          {@font_size}
+                        </p>
+                      </div>
 
-              <%= if @preview_error do %>
+                      <.input
+                        field={@preview_form[:size]}
+                        id="font-size"
+                        type="range"
+                        min="8"
+                        max="120"
+                        step="1"
+                        phx-debounce="120"
+                        class=""
+                      />
+                    </div>
+                  </div>
+                </.form>
+
                 <div class="">
-                  {@preview_error}
+                  <div class="">
+                    <p class="">Family</p>
+                    <p class="">{@selected_font.family}</p>
+                  </div>
+                  <%= if @selected_style do %>
+                    <div class="">
+                      <p class="">Style</p>
+                      <p class="">{@selected_style}</p>
+                    </div>
+                  <% end %>
+                  <%= with %{variations: vars} <- @selected_font,
+                         var when not is_nil(var) <- Enum.find(vars, &(&1.style == @selected_style)) do %>
+                    <div class="">
+                      <p class="">Path</p>
+                      <p class="">
+                        {var.path}
+                      </p>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <div class="">
+                  <p class=""><span>{@font_size}</span></p>
+                  <p class="">
+                    {@selected_style}
+                  </p>
                 </div>
               <% end %>
             </div>
-          </div>
 
-          <div class="">
             <div class="">
-              <h3 class="">
-                Sample Text
-              </h3>
-              <p class="">
-                {@font_size}px
-              </p>
+              <div class="">
+                <div>
+                  <p class="">
+                    {@selected_font.family}
+                  </p>
+                  <p class="">
+                    {length(@selected_font.variations)} variations · rendering with Blendend
+                  </p>
+                </div>
+              </div>
+
+              <div class="">
+                <div class="">
+                  <img
+                    id="font-preview-img"
+                    src={@preview_base64 && "data:image/png;base64," <> @preview_base64}
+                    alt="Font preview"
+                    class={[
+                      "absolute inset-0 h-full w-full object-contain transition-opacity",
+                      @preview_base64 && "opacity-100",
+                      !@preview_base64 && "opacity-0"
+                    ]}
+                  />
+
+                  <div
+                    :if={!@preview_base64}
+                    class=""
+                  >
+                    Select a font to see its preview.
+                  </div>
+                </div>
+
+                <.form
+                  for={@preview_form}
+                  id="font-preview-colors-form"
+                  phx-change="preview-change"
+                  class=""
+                >
+                  <.input
+                    field={@preview_form[:bg]}
+                    id="font-preview-bg"
+                    type="color"
+                    label="Background"
+                    phx-debounce="60"
+                    class=""
+                  />
+
+                  <.input
+                    field={@preview_form[:fg]}
+                    id="font-preview-fg"
+                    type="color"
+                    label="Foreground"
+                    phx-debounce="60"
+                    class=""
+                  />
+                </.form>
+
+                <%= if @preview_error do %>
+                  <div class="">
+                    {@preview_error}
+                  </div>
+                <% end %>
+              </div>
             </div>
 
-            <.form
-              for={@preview_form}
-              id="font-sample-form"
-              phx-change="preview-change"
-              class=""
-            >
-              <.input
-                field={@preview_form[:text]}
-                id="font-sample-text"
-                type="text"
-                phx-debounce="300"
-                placeholder="Type here…"
+            <div class="">
+              <div class="">
+                <h3 class="">
+                  Sample Text
+                </h3>
+                <p class="">
+                  {@font_size}px
+                </p>
+              </div>
+
+              <.form
+                for={@preview_form}
+                id="font-sample-form"
+                phx-change="preview-change"
                 class=""
-              />
-              <p class="" phx-no-curly-interpolation>
-                Unicode escapes: <span class="">\u{1301C}</span> or <span class="">\u1301C</span>
-              </p>
-            </.form>
+              >
+                <.input
+                  field={@preview_form[:text]}
+                  id="font-sample-text"
+                  type="text"
+                  phx-debounce="300"
+                  placeholder="Type here…"
+                  class=""
+                />
+                <p class="" phx-no-curly-interpolation>
+                  Unicode escapes: <span class="">\u{1301C}</span>
+                  or <span class="">\u1301C</span>
+                </p>
+              </.form>
+            </div>
           </div>
-        </div>
-      <% else %>
-        <div class="">
-          No fonts found. Put <span class="">.otf</span>
-          files under <span class="">priv/fonts</span>
-          or configure extra font paths.
-        </div>
-      <% end %>
+        <% else %>
+          <div class="">
+            No fonts found. Put <span class="">.otf</span>
+            files under <span class="">priv/fonts</span>
+            or configure extra font paths.
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
 </Layouts.app>

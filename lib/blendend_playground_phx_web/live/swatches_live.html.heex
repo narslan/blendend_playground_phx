@@ -1,62 +1,66 @@
 <Layouts.app flash={@flash}>
-  <div class="">
-    <div class="">
-      <p class="">
-        Swatches
-      </p>
-      <p class="">
-        Pick a palette source and palette to render swatches.
-      </p>
-    </div>
-  </div>
-
-  <div class="">
-    <div class="">
-      <h2 class="">
-        Controls
-      </h2>
-      <.form for={@form} id="swatches-form" phx-change="change" class="">
-        <.input
-          field={@form[:source]}
-          id="swatches-source"
-          type="select"
-          options={@sources}
-          class=""
-        />
-        <.input
-          field={@form[:name]}
-          id="swatches-name"
-          type="select"
-          options={@available_names}
-          class=""
-        />
-        <p class="">
-          {length(@sources)} sources · {length(@available_names)} schemes
-        </p>
-      </.form>
-    </div>
+  <div class="app-shell">
+    <StudioComponents.studio_header active_tab={:playground}></StudioComponents.studio_header>
 
     <div class="">
-      <h2 class="">
-        Preview
-      </h2>
       <div class="">
-        <%= if @image_base64 do %>
-          <div class="">
-            <img
-              src={"data:image/png;base64," <> @image_base64}
-              alt="Swatch preview"
-              class=""
-            />
-          </div>
-        <% else %>
-          <div class="">
-            <p class="">No swatch rendered yet</p>
-            <p class="">
-              {if @error, do: @error, else: "Select a source and palette to render."}
-            </p>
-          </div>
-        <% end %>
+        <p class="">
+          Swatches
+        </p>
+        <p class="">
+          Pick a palette source and palette to render swatches.
+        </p>
+      </div>
+    </div>
+
+    <div class="">
+      <div class="">
+        <h2 class="">
+          Controls
+        </h2>
+        <.form for={@form} id="swatches-form" phx-change="change" class="">
+          <.input
+            field={@form[:source]}
+            id="swatches-source"
+            type="select"
+            options={@sources}
+            class=""
+          />
+          <.input
+            field={@form[:name]}
+            id="swatches-name"
+            type="select"
+            options={@available_names}
+            class=""
+          />
+          <p class="">
+            {length(@sources)} sources · {length(@available_names)} schemes
+          </p>
+        </.form>
+      </div>
+
+      <div class="">
+        <h2 class="">
+          Preview
+        </h2>
+        <div class="">
+          <%= if @image_base64 do %>
+            <div class="">
+              <img
+                src={"data:image/png;base64," <> @image_base64}
+                alt="Swatch preview"
+                class=""
+              />
+            </div>
+          <% else %>
+            <div class="">
+              <p class="">No swatch rendered yet</p>
+              <p class="">
+                {if @error, do: @error, else: "Select a source and palette to render."}
+              </p>
+            </div>
+          <% end %>
+        </div>
       </div>
     </div>
   </div>

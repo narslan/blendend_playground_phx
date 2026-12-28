@@ -1,5 +1,6 @@
 defmodule BlendendPlaygroundPhxWeb.FontManagerLive do
   use BlendendPlaygroundPhxWeb, :live_view
+  alias BlendendPlaygroundPhxWeb.StudioComponents
 
   # import BlendendFont
 
