@@ -7,6 +7,13 @@ alias Blendend.{Canvas, Image}
 alias Blendend.Canvas.Fill
 alias BlendendPlaygroundPhx.Tiler
 
+# ==============================================================================
+# 1. Operator Definitions
+# ==============================================================================
+# Lists all 28 Blend2D compositing and blend modes:
+# - Standard Porter-Duff modes (:src_over .. :dst_atop, :xor, :clear, :plus)
+# - Separable & non-separable blend modes (:multiply .. :exclusion)
+
 operators = [
   :src_over,
   :src_copy,
@@ -38,6 +45,12 @@ operators = [
   :exclusion
 ]
 
+# ==============================================================================
+# 2. Canvas & Grid Layout Geometry
+# ==============================================================================
+# Configures the 6-column tile grid, outer margins, header height, and computes
+# total canvas width and height dynamically from the operator count.
+
 cols = 6
 rows = Integer.ceil_div(length(operators), cols)
 
@@ -55,6 +68,12 @@ grid_inner_h = rows * tile_h + (rows - 1) * gap
 grid_w = pad_x * 2 + grid_inner_w
 w = grid_w
 h = header_h + pad_bottom + grid_inner_h
+
+# ==============================================================================
+# 3. Color Palette & Tiler Initialization
+# ==============================================================================
+# Defines the ink, card border, cyan source, and yellow destination colors,
+# and initializes the Tiler grid helper with inner cell spacing.
 
 ink = rgb(10, 10, 35, 180)
 stroke_color = rgb(0, 0, 10)
@@ -76,12 +95,18 @@ draw w, h do
 
   line(pad_x, 78, grid_w - pad_x, 78, stroke: ink, stroke_width: 1.0)
 
-  # Pre-render the isolated source layer once (shared across all tiles)
   sample_cell = Tiler.cell!(tiler, 0, 0)
   content_w = trunc(sample_cell.w - 32)
   content_h = trunc(sample_cell.h - 70)
   box_w = content_w * 0.75
   box_h = content_h * 0.75
+
+  # ==============================================================================
+  # 4. Main Drawing Pass 
+  # ==============================================================================
+  # - Clears the main canvas with a white background.
+  # - Pre-renders the cyan source layer (`src_img`)
+  # - Pre-renders a checkerboard image (`checker_img`) via `Fill.rect_array!/3`
 
   src_canvas = Canvas.new!(content_w, content_h)
   Canvas.clear!(src_canvas)
@@ -90,10 +115,10 @@ draw w, h do
 
   dst_canvas = Canvas.new!(content_w, content_h)
 
+  # Pre-Render the checkboard 
   checker_size = 10
   light_sq = rgb(242, 243, 245)
   dark_sq = rgb(224, 227, 232)
-
   checker_canvas = Canvas.new!(content_w, content_h)
   Canvas.clear!(checker_canvas, fill: light_sq)
 
@@ -112,6 +137,15 @@ draw w, h do
   Fill.rect_array!(checker_canvas, dark_rects, fill: dark_sq)
   checker_img = Image.from_canvas!(checker_canvas)
 
+  # ==============================================================================
+  # 5. Per-Tile Compositing
+  # ==============================================================================
+  # For each operator:
+  # 1. Draws the rounded card frame and operator label.
+  # 2. Resets `dst_canvas` and paints the yellow destination square.
+  # 3. Blits the full `src_img` layer onto `dst_canvas` using `comp_op: op`.
+  # 4. Blits `checker_img` followed by the `dst_canvas` snapshot onto the main grid.
+
   for {op, idx} <- Enum.with_index(operators) do
     col = rem(idx, cols)
     row = div(idx, cols)
@@ -121,13 +155,13 @@ draw w, h do
     translate cell.x, cell.y do
       round_rect(0, 0, cell.w, cell.h, 18, 18,
         stroke: stroke_color,
-        stroke_width: 2.0
+        width: 2.0
       )
 
       op_label = Atom.to_string(op)
       text(label_font, 16, 24, op_label, fill: ink)
 
-      # 1. Reset isolated destination layer and draw the yellow square
+      # 1. Reset destination layer and draw the yellow square
       Canvas.clear!(dst_canvas)
       Fill.rect!(dst_canvas, 0, 0, box_w, box_h, fill: dest)
 
