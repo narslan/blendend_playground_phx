@@ -1,4 +1,4 @@
-# Displays a single glyph as both filled text 
+# Displays a glyph as both filled text 
 # and extracted outlines, color-coding vertex commands.
 
 alias Blendend.Text.{Face, Font, GlyphBuffer, GlyphRun}
@@ -9,12 +9,12 @@ draw 800, 800 do
   # 1) Background
   clear(fill: rgb(242, 233, 226))
 
-  text_string = "b"
+  text_string = "c"
 
   # 2) Load font as usual
-  face_alegreya = face("Alegreya", "Regular")
-  font_big = Blendend.Text.Font.create!(face_alegreya, 180.0)
-  font_small = Blendend.Text.Font.create!(face_alegreya, 26.0)
+  
+  font_big = font("Alegreya", 180.0)
+  font_small = font("Alegreya", 26.0)
 
   # 3) Draw normal text for reference
   baseline_x = 0.0
@@ -24,7 +24,7 @@ draw 800, 800 do
 
   run = Text.shape!(font_big, text_string)
   # 5) Build a transform for the outlines:
-  #    - translate so the text sits roughly at (40, baseline_y)
+  # translate so the text sits roughly at (baseline_x, baseline_y)
   m =
     matrix do
       translate(baseline_x, baseline_y)
@@ -32,13 +32,12 @@ draw 800, 800 do
     end
 
   # 6) Extract glyph outlines into a Path
-  path = Blendend.Path.new!()
+  path = path()
   :ok = Blendend.Text.Font.glyph_run_outlines(font_big, run, m, path)
 
-  # 7) Stroke the outlines in a different color
-  outlines_color = rgb(200, 230, 30, 255)
-
-  stroke_path(path, fill: outlines_color)
+  # 7) Stroke the outlines 
+  outlines_color = rgb(122, 0, 30, 222)
+  stroke_path(path, stroke: outlines_color)
 
   # 8) Inspect the path vertices in the log
   count = Blendend.Path.vertex_count!(path)

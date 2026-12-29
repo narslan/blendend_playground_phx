@@ -8,8 +8,8 @@ alias Blendend.Text
 draw 800, 400 do
   text_string = "Αα, Ββ, Γγ, Δδ, Εε, Ζζ, Θθ"
   # 1) Load face + font
-  face = Face.load!("priv/fonts/Alegreya-Regular.otf")
   size = 60.0
+  face = Face.load!("priv/fonts/Alegreya-Regular.otf")
   font = Font.create!(face, size)
   canvas = Draw.get_canvas()
   # 2) baseline where utf8_text would draw

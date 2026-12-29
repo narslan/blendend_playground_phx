@@ -8,11 +8,9 @@ width = 2480
 height = 3508
 
 draw width, height do
-  font_bold = font("AlegreyaSans", 62.0, "Regular")
   font = font("Alegreya", 62.0)
   fm = Font.metrics!(font)
   canvas = Blendend.Draw.get_canvas()
-  text(font_bold, 610, 120, "Tell something or keep quiet", fill: rgb(255, 255, 255))
 
   text = """
   Hello from blendend!
@@ -28,7 +26,7 @@ draw width, height do
 
   line_height = fm["ascent"] + fm["descent"] + fm["line_gap"]
 
-  fill_style = Blendend.Style.Color.rgb!(140, 25, 25)
+  fill_style = rgb(140, 25, 25)
 
   Enum.reduce(lines, start_y, fn line, y ->
     gr = Text.shape!(font, line)
