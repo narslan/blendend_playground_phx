@@ -60,6 +60,7 @@
 }
 
 @media (max-width: 900px) {
+
   .studio-topbar,
   .topbar-actions,
   .studio-tabs {
@@ -93,11 +94,13 @@ body {
   height: 0.875rem;
   flex-shrink: 0;
 }
+
 .icon-sm {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
 }
+
 .icon-md {
   width: 1.2rem;
   height: 1.2rem;
@@ -109,15 +112,18 @@ body {
     transform: rotate(360deg);
   }
 }
+
 .is-spinning {
   animation: spin 0.9s linear infinite;
 }
 
 @keyframes pulse-audio {
+
   0%,
   100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.12);
   }
@@ -284,7 +290,7 @@ body {
     pointer-events: none;
   }
 
-  & > div {
+  &>div {
     width: 100%;
   }
 
@@ -307,19 +313,6 @@ body {
 /* ==========================================================================
    6. Cards, Columns & Panels
    ========================================================================== */
-.dictionary-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.15rem;
-  align-items: start;
-}
-
-@media (max-width: 820px) {
-  .dictionary-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 .panel-stack {
   display: flex;
   flex-direction: column;
@@ -364,48 +357,6 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 999px;
   text-decoration: none;
-}
-
-.audio-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--ink-secondary);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    color 0.15s ease,
-    background-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--accent-seal);
-    color: var(--accent-seal);
-    background: var(--accent-seal-soft);
-  }
-
-  &.is-playing {
-    border-color: var(--accent-seal);
-    color: var(--accent-seal);
-    background: var(--accent-seal-soft);
-
-    & svg {
-      animation: pulse-audio 0.85s ease-in-out infinite;
-    }
-  }
-
-  & .audio-source-tag {
-    font-size: 0.7rem;
-    opacity: 0.85;
-  }
 }
 
 /* ==========================================================================
@@ -614,153 +565,6 @@ body {
   }
 }
 
-/* ==========================================================================
-   8. Dictionary Entries & Compounds
-   ========================================================================== */
-.dict-entry-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.dict-entry {
-  overflow: hidden;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  transition: border-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--accent-seal);
-  }
-
-  & .dict-entry-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.55rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  & .headword-btn {
-    padding: 0;
-    background: none;
-    border: none;
-    font-family: var(--font-cjk);
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--ink-primary);
-    cursor: pointer;
-
-    &:hover {
-      color: var(--accent-seal);
-    }
-  }
-
-  & ol {
-    margin: 0.35rem 0 0;
-    padding-left: 1.25rem;
-    font-size: 0.92rem;
-    color: var(--ink-secondary);
-  }
-}
-
-.dict-entry-card-btn {
-  display: block;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  text-align: left;
-  font: inherit;
-  color: inherit;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-seal);
-    outline-offset: -2px;
-  }
-
-  &.has-canvas {
-    line-height: 0;
-
-    & img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-  }
-}
-
-.dict-entry-fallback {
-  padding: 0.55rem 0.75rem;
-}
-
-.headword-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.trad-variant,
-.compound-headword {
-  font-family: var(--font-cjk);
-  font-size: 1.1rem;
-}
-
-.entry-pinyin {
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
-}
-
-.compound-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.compound-card {
-  display: block;
-  width: 100%;
-  padding: 0.45rem 0.6rem;
-  margin: 0;
-  overflow: hidden;
-  text-align: left;
-  font: inherit;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  color: inherit;
-  transition:
-    border-color 0.15s ease,
-    transform 0.12s ease;
-
-  &:hover {
-    border-color: var(--accent-seal);
-    transform: translateY(-1px);
-  }
-
-  &.compound-card-canvas {
-    padding: 0;
-    line-height: 0;
-
-    & img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-  }
-
-  & p {
-    margin: 0.25rem 0 0;
-    font-size: 0.84rem;
-    color: var(--ink-secondary);
-  }
-}
 
 /* ==========================================================================
    9. Helpers & Theme Switcher
@@ -972,6 +776,98 @@ body {
   }
 }
 
+.editor-with-gutter {
+  position: relative;
+  width: 100%;
+}
+
+
+.playground-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 1.15rem;
+  align-items: start;
+
+  &.is-preview {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor-gutter {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 1px;
+  width: 2.5rem;
+  padding: 0.75rem 0.4rem;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.35rem;
+  color: var(--ink-muted);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+
+  & #playground-code-gutter-inner>div {
+    height: 1.35rem;
+    line-height: 1.35rem;
+  }
+}
+
+.playground-editor {
+  display: block;
+  width: 100%;
+  min-height: 36rem;
+  padding: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.35rem;
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  white-space: pre;
+  overflow-x: auto;
+
+  &.has-gutter {
+    padding-left: 3.1rem;
+  }
+}
+
+
+
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.render-frame {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.render-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(20 19 18 / 0.35);
+  border-radius: var(--radius-sm);
+}
+
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1034,70 +930,6 @@ body {
   }
 }
 
-.playground-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 1.15rem;
-  align-items: start;
-
-  &.is-preview {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 960px) {
-  .playground-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.playground-editor {
-  width: 100%;
-  min-height: 34rem;
-  padding: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--ink-primary);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  resize: vertical;
-
-  &.is-expanded {
-    min-height: 52rem;
-  }
-
-  &:focus {
-    outline: none;
-    border-color: var(--accent-seal);
-  }
-}
-
-.editor-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-}
-
-.render-frame {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.render-overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgb(20 19 18 / 0.35);
-  border-radius: var(--radius-sm);
-}
 
 /* ==========================================================================
    12. Fonts Browser & Swatches Views
@@ -1329,53 +1161,4 @@ body {
   margin: 0.2rem 0 0;
   font-size: 0.8rem;
   color: var(--accent-seal);
-}
-
-.editor-with-gutter {
-  position: relative;
-  width: 100%;
-}
-
-.editor-gutter {
-  position: absolute;
-  top: 1px;
-  bottom: 1px;
-  left: 1px;
-  width: 3rem;
-  padding: 0.75rem 0.5rem;
-  overflow: hidden;
-  user-select: none;
-  pointer-events: none;
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  line-height: 1.5rem;
-  color: var(--ink-muted);
-  background: var(--bg-surface);
-  border-right: 1px solid var(--border-color);
-  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-
-  & #playground-code-gutter-inner > div {
-    height: 1.5rem;
-    line-height: 1.5rem;
-  }
-}
-
-.playground-editor {
-  display: block;
-  width: 100%;
-  min-height: 34rem;
-  padding: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  line-height: 1.5rem;
-  color: var(--ink-primary);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  resize: vertical;
-
-  &.has-gutter {
-    padding-left: 3.65rem;
-  }
 }

@@ -53,7 +53,7 @@ defmodule BlendendPlaygroundPhx.MixProject do
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
       {:bandit, "~> 1.5"},
-      {:blendend, "~> 0.4"},
+      {:blendend, "~> 0.5"},
       {:scale, github: "narslan/scale"},
       {:element, github: "narslan/element"},
       {:blendend_palette, github: "narslan/blendend_palette"},
