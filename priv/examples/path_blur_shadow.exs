@@ -5,7 +5,6 @@ draw 720, 420 do
 
   path ring do
     add_circle(220, 210, 96.0)
-    close()
   end
 
   path star do
