@@ -7,6 +7,8 @@ defmodule BlendendPlaygroundPhx.Renderer do
     header = """
     use Blendend.Draw
     import BlendendFont
+    alias Blendend.{Path, PathOnPath}
+    alias BlendendPlaygroundPhx.BlendendText
     #{code}
     """
 

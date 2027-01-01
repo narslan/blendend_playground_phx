@@ -12,7 +12,7 @@ alias BlendendPlaygroundPhx.Tiler
 # ==============================================================================
 # Lists all 28 Blend2D compositing and blend modes:
 # - Standard Porter-Duff modes (:src_over .. :dst_atop, :xor, :clear, :plus)
-# - Separable & non-separable blend modes (:multiply .. :exclusion)
+# - Other blend modes (:multiply .. :exclusion)
 
 operators = [
   :src_over,

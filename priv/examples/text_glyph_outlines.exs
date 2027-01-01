@@ -27,7 +27,7 @@ draw 500, 140 do
       {:ok, {_cmd, x, y}} ->
         dx = :rand.uniform() * (amount * 2.0) - amount
         dy = :rand.uniform() * (amount * 2.0) - amount
-        Blendend.Path.set_vertex_at(path, i, :preserve, x + dx, y + dy)
+        Blendend.Path.set_vertex_at(path, i,  x + dx, y + dy)
 
       other ->
         IO.inspect({:unexpected_vertex, i, other})
