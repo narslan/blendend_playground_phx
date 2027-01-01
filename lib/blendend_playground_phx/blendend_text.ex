@@ -238,6 +238,18 @@ defmodule BlendendPlaygroundPhx.BlendendText do
 
   defp resolve_run_font(fonts, script), do: Map.fetch!(fonts, script)
 
+  @spec draw_text_on_path(font_pair(), Blendend.PathOnPath.t(), String.t(), keyword()) :: :ok
+  def draw_text_on_path(fonts, pop, string, opts \\ []) when is_binary(string) do
+    {pop_opts, draw_opts} = Keyword.split(opts, [:origin, :flags])
+    src_path = outline_text(fonts, string)
+    warped = path() |> Blendend.PathOnPath.apply!(pop, src_path, pop_opts)
+
+    case classify_mode(draw_opts) do
+      {:stroke, stroke_opts} -> stroke_path(warped, stroke_opts)
+      {:fill, fill_opts} -> fill_path(warped, fill_opts)
+    end
+  end
+
   @doc """
   Wraps `string` into lines that fit within `max_width` pixels using `fonts`.
 

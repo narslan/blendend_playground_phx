@@ -1,8 +1,8 @@
-alias Blendend.{Canvas, Path, PathOnPath}
+alias Blendend.Canvas
 alias Blendend.Style.Color
 alias Blendend.Text.{Font, GlyphBuffer, GlyphRun}
-alias Blendend.Canvas.Stroke
-alias Blendend.Canvas.Fill
+alias Blendend.Canvas.{Stroke, Fill}
+
 draw 1800, 1800  do
 # 1. Load a font face & shape text into a GlyphRun
 font = BlendendFont.font("Alegreya", 142.0)

@@ -1,6 +1,4 @@
-alias Blendend.{Path, PathOnPath}
 alias Blendend.Text.{Font, GlyphBuffer, GlyphRun}
-alias BlendendPlaygroundPhx.BlendendText
 
 # Helper: turns any string + font into a vector Path
 outline_text = fn font, str ->
