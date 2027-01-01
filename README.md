@@ -9,6 +9,25 @@ Safety: the backend evaluates the code you type. Run it only on a trusted machin
 - **Swatches** – palette browser rendered as collages. It shows how colors interact on a composition.
 - **Font Manager** – lists scanned fonts and renders apreview.
 
+## Optional CJK & Ancient Seal Fonts
+
+Large CJK and ancient seal fonts (e.g., `FandolKai`, `LXGWWenKaiTC`, `SourceHanSansSC`, `Culture Xiaozhuan`, `chongxi_seal`) are excluded from Git via `.gitignore` to keep the repository lightweight.
+
+`BlendendPlaygroundPhx.BlendendText` resolves fonts automatically in this order:
+
+1. **`BlendendFont`** (`config :blendend_font, font_paths: ["priv/latin_fonts", "priv/han_fonts"]`).
+2. **Local `priv/han_fonts/` directory**: Copy or symlink your local CJK font collection into `priv/han_fonts/`:
+    ```bash
+    ln -s /path/to/your/han_fonts priv/han_fonts
+    ```
+3. **System fonts (optional)**: By default, `include_system_fonts` is set to `false` for fast startup and deterministic font selection. If you already have CJK fonts installed on your system, you can enable system font discovery in `config/config.exs` (or `config/dev.exs`):
+    ```elixir
+    config :blendend_font,
+      font_paths: ["priv/latin_fonts", "priv/han_fonts"],
+      include_system_fonts: true
+    ```
+4. **Bundled Latin fallback**: If no CJK fonts are found locally or on the system, demos automatically fall back to the bundled fonts in `priv/latin_fonts/` so all presets still render without errors.
+
 ## Visual Overview
 
 ### Swatches & Font Manager
