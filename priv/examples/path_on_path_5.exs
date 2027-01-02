@@ -181,6 +181,7 @@ draw 1360, 1400 do
     line(223, -42, 223, 42, stroke: accent, stroke_width: 2.0)
     BlendendText.draw_text(label_fonts, 0, -56, "Closed source contour (s = 0..420)", fill: muted)
     BlendendText.draw_text(label_fonts, 165, 62, "s ≈ 223 (figure cut)", fill: accent)
+
   end
 
   # Right: Spine with two disconnected subpaths (move_to)
@@ -202,8 +203,10 @@ draw 1360, 1400 do
   stroke_path(split_pill, stroke: blue, stroke_width: 2.0)
   stroke_path(multi_spine, stroke: accent, stroke_width: 2.0, dash_array: [6.0, 6.0])
 
-  BlendendText.draw_text(label_fonts, 640, 1125, "Figure 1 (move_to)", fill: accent)
-  BlendendText.draw_text(label_fonts, 940, 1125, "Figure 2 (move_to)", fill: accent)
-  BlendendText.draw_text(label_fonts, 640, 1295, "contour splits at shared arc-length boundary", fill: muted)
-  BlendendText.draw_text(label_fonts, 640, 1330, "each resulting half is automatically closed", fill: muted)
+  BlendendText.draw_text(label_fonts, 640, 1125, "Figure 1.", fill: accent)
+  BlendendText.draw_text(label_fonts, 940, 1125, "Figure 2.", fill: accent)
+  BlendendText.draw_text(label_fonts, 640, 1295, "A spine with two disconnected subpaths", fill: muted)
+  BlendendText.draw_text(label_fonts, 640, 1330, "Each figure claims a contiguous arc interval.", fill: muted)
+  BlendendText.draw_text(label_fonts, 640, 1370, "Contours are automatically closed along the cut.", fill: muted)
+
 end
