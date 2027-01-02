@@ -38,13 +38,12 @@ arc_spine =
   Path.new!()
   |> Path.add_arc!(360.0, 480.0, 170.0, 170.0, :math.pi(), :math.pi())
 
-arc_pop = PathOnPath.new!(arc_spine, tolerance: 0.25)
+arc_pop = PathOnPath.new!(arc_spine, tolerance: 0.05)
 
 warped_arc_text =
   Path.new!()
   |> PathOnPath.apply!(arc_pop, src_text_path,
-    origin: {35.0, -8.0},
-    flags: [:clip_source]
+    origin: {35.0, -8.0}
   )
 
 # 5. Render spines (dashed guide lines) + warped glyph outlines onto a Canvas
